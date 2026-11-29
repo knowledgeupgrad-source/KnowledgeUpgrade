@@ -5,11 +5,14 @@ server {
     client_max_body_size 10m;
 
     location /static/ {
-        alias /var/www/Knowledgeupgrad_django/staticfiles/;
+        alias /var/www/KnowledgeUpgrade/staticfiles/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
     }
 
     location /media/ {
-        alias /var/www/Knowledgeupgrad_django/media/;
+        alias /var/www/KnowledgeUpgrade/media/;
+        expires 7d;
     }
 
     location / {

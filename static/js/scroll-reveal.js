@@ -1,6 +1,8 @@
+/* KnowledgeUpgrad — scroll-reveal + hero interactions */
+
+/* ── 1. Scroll-reveal ─────────────────────────────────── */
 (() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const selectors = [
     '.ku-about .row',
@@ -15,9 +17,10 @@
   ];
 
   const elements = document.querySelectorAll(selectors.join(','));
-  elements.forEach((element, index) => {
-    element.classList.add('ku-reveal');
-    element.style.setProperty('--ku-reveal-delay', `${Math.min(index % 4, 3) * 70}ms`);
+  elements.forEach((el, index) => {
+    el.classList.add('ku-reveal');
+    /* stagger: 0 / 70 / 140 / 210 ms, then reset */
+    el.style.setProperty('--ku-reveal-delay', `${(index % 4) * 70}ms`);
   });
 
   const observer = new IntersectionObserver((entries) => {
@@ -28,40 +31,64 @@
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -8% 0px',
+    threshold: 0.10,
+    rootMargin: '0px 0px -6% 0px',
   });
 
-  elements.forEach((element) => observer.observe(element));
+  elements.forEach((el) => observer.observe(el));
 })();
 
+
+/* ── 2. Hero visual-stage AI image rotator ───────────── */
 (() => {
-  const stage = document.querySelector('.ku-visual-stage');
   const images = document.querySelectorAll('.ku-ai-image');
-  if (!stage) return;
+  if (images.length < 2) return;
 
-  if (images.length > 1) {
-    let current = 0;
-    window.setInterval(() => {
-      images[current].classList.remove('ku-ai-image-active');
-      current = (current + 1) % images.length;
-      images[current].classList.add('ku-ai-image-active');
-    }, 4200);
-  }
+  let current = 0;
+  setInterval(() => {
+    images[current].classList.remove('ku-ai-image-active');
+    current = (current + 1) % images.length;
+    images[current].classList.add('ku-ai-image-active');
+  }, 4200);
+})();
 
+
+/* ── 3. Hero stage mouse-parallax tilt ────────────────── */
+(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const slider = stage.closest('.ku-slider');
-  if (!slider) return;
+  const stage  = document.querySelector('.ku-visual-stage');
+  const slider = document.querySelector('.ku-slider');
+  if (!stage || !slider) return;
 
-  slider.addEventListener('mousemove', (event) => {
+  const BASE = 'translateY(-50%) perspective(1200px)';
+
+  slider.addEventListener('mousemove', (e) => {
     const rect = slider.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    stage.style.transform = `translateY(-50%) perspective(1100px) rotateY(${-7 + x * 5}deg) rotateX(${-y * 4}deg)`;
+    const x = (e.clientX - rect.left)  / rect.width  - 0.5;   /* -0.5 → +0.5 */
+    const y = (e.clientY - rect.top)   / rect.height - 0.5;
+    stage.style.transform = `${BASE} rotateY(${-8 + x * 6}deg) rotateX(${-y * 5}deg)`;
   });
 
   slider.addEventListener('mouseleave', () => {
-    stage.style.transform = 'translateY(-50%) perspective(1100px) rotateY(-7deg) rotateX(0deg)';
+    stage.style.transform = `${BASE} rotateY(-8deg) rotateX(0deg)`;
   });
+})();
+
+
+/* ── 4. Sticky header elevation on scroll ─────────────── */
+(() => {
+  const header = document.querySelector('.mainHeader');
+  if (!header) return;
+
+  const toggle = () => {
+    if (window.scrollY > 24) {
+      header.classList.add('fixedHeader');
+    } else {
+      header.classList.remove('fixedHeader');
+    }
+  };
+
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle(); /* run once on load */
 })();

@@ -5,6 +5,10 @@
 
 {% block content %}
 <section class="ku-slider">
+  {# Animated particle mesh background #}
+  <canvas id="ku-particle-canvas" aria-hidden="true"></canvas>
+
+  {# Sliding background images (right panel) #}
   <div class="ku-slide ku-slide-active">
     <img src="{% static 'images/editorial/hero-ai.jpg' %}" alt="Artificial intelligence technology">
   </div>
@@ -14,7 +18,11 @@
   <div class="ku-slide">
     <img src="{% static 'images/pexels-pixabay-270557.jpg' %}" alt="Knowledge and future skills">
   </div>
-  <div class="ku-slider-overlay"></div>
+
+  {# gradient blend between dark left and photo right #}
+  <div class="ku-slider-overlay" aria-hidden="true"></div>
+
+  {# 3-D floating visual stage (desktop only) #}
   <div class="ku-visual-stage" aria-hidden="true">
     <div class="ku-orb ku-orb-one"></div>
     <div class="ku-orb ku-orb-two"></div>
@@ -29,15 +37,33 @@
       <div class="ku-ai-scanline"></div>
       <div class="ku-ai-grid-overlay"></div>
     </div>
-    <div class="ku-visual-card ku-visual-card-top"><span class="ku-visual-icon"><i class="fas fa-chart-line"></i></span><div><strong>AI Insights</strong><small>Live analytics</small></div></div>
-    <div class="ku-visual-card ku-visual-card-bottom"><span class="ku-visual-icon"><i class="fas fa-brain"></i></span><div><strong>GenAI Systems</strong><small>Enterprise ready</small></div></div>
+    <div class="ku-visual-card ku-visual-card-top">
+      <span class="ku-visual-icon"><i class="fas fa-chart-line"></i></span>
+      <div><strong>AI Insights</strong><br><small>Live analytics</small></div>
+    </div>
+    <div class="ku-visual-card ku-visual-card-bottom">
+      <span class="ku-visual-icon"><i class="fas fa-brain"></i></span>
+      <div><strong>GenAI Systems</strong><br><small>Enterprise ready</small></div>
+    </div>
   </div>
+
+  {# Hero text #}
   <div class="container ku-hero-content">
+    <div class="ku-hero-eyebrow">
+      <span class="ku-dot"></span>AI &amp; Machine Learning Platform
+    </div>
     <h1>Transformation <span>with</span><br>Knowledge &amp; Innovation</h1>
     <h3>At KnowledgeUpgrad, we spark growth through powerful learning and future-focused skills. Stay sharp, stay ahead — because your next big move starts with what you know.</h3>
-    <ul class="ku-hero-actions">
+    <ul class="ku-hero-actions listInline">
       <li><a href="{% url 'services' %}" class="ku-line-btn">EXPLORE</a></li>
       <li><a href="{% url 'contact' %}" class="ku-color-btn">CONTACT US</a></li>
+    </ul>
+    <ul class="ku-hero-stats">
+      <li class="ku-hero-stat"><strong>50+</strong><small>Courses</small></li>
+      <li class="ku-stat-divider" aria-hidden="true"></li>
+      <li class="ku-hero-stat"><strong>200+</strong><small>Learners</small></li>
+      <li class="ku-stat-divider" aria-hidden="true"></li>
+      <li class="ku-hero-stat"><strong>10+</strong><small>AI Projects</small></li>
     </ul>
   </div>
 </section>
