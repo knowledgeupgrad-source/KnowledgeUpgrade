@@ -43,14 +43,15 @@ def contact(request):
             f"Message:\n{message}"
         )
         try:
-            send_mail(
-                subject,
-                body,
-                settings.DEFAULT_FROM_EMAIL,
-                # delivers to both the business inbox AND your Gmail
-                ["contact@knowledgeupgrad.com", "knowledgeupgrad06@gmail.com"],
-                fail_silently=False,
+            from django.core.mail import EmailMessage
+            msg = EmailMessage(
+                subject=subject,
+                body=body,
+                from_email=f"{name} <{settings.DEFAULT_FROM_EMAIL}>",
+                to=["contact@knowledgeupgrad.com", "knowledgeupgrad06@gmail.com"],
+                reply_to=[f"{name} <{email}>"],
             )
+            msg.send(fail_silently=False)
             submitted = True
         except Exception:
             error = True
