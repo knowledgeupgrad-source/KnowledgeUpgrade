@@ -3,5 +3,53 @@
 {% block title %}Contact Us - KnowledgeUpgrad{% endblock %}
 {% block content %}
 <section class="inner-banner"><img src="{% static 'images/pexels-picjumbo-com-55570-225232.jpg' %}" alt="Contact KnowledgeUpgrad"><div class="container"><h1>Contact Us</h1></div></section>
-<section class="section-pad"><div class="container"><div class="row g-5"><div class="col-lg-5"><span class="section-eyebrow">Get in touch</span><h2 class="section-title">Let's build what comes next</h2><p class="lead">Speak with our team about AI solutions, technology training and digital transformation.</p><p><i class="fas fa-phone me-2 text-primary"></i> +91 8810319545</p><p><i class="fas fa-envelope me-2 text-primary"></i> contact@knowledgeupgrad.com</p></div><div class="col-lg-7"><div class="form-shell"><form method="post">{% csrf_token %}<div class="row g-3"><div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" name="name" required></div><div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div><div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div><div class="col-md-6"><label class="form-label">Interest</label><input class="form-control" name="interest" placeholder="Analytics, GenAI, Training..."></div><div class="col-12"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="5" required></textarea></div><div class="col-12"><button class="blueBtn" type="submit">Send Message</button></div></div></form></div></div></div></div></section>
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <span class="section-eyebrow">Get in touch</span>
+        <h2 class="section-title">Let's build what comes next</h2>
+        <p class="lead">Speak with our team about AI solutions, technology training and digital transformation.</p>
+        <p><i class="fas fa-phone me-2 text-primary"></i> +91 9889890316</p>
+        <p><i class="fas fa-envelope me-2 text-primary"></i> contact@knowledgeupgrad.com</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="form-shell">
+          {% if submitted %}
+            <div style="padding:30px;text-align:center;">
+              <i class="fas fa-check-circle" style="font-size:48px;color:#4a4ae8;"></i>
+              <h3 style="margin-top:16px;">Message Sent!</h3>
+              <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+            </div>
+          {% elif error %}
+            <div style="padding:16px;background:#fff3cd;border-radius:8px;margin-bottom:20px;">
+              <strong>Something went wrong.</strong> Please try again or email us directly at contact@knowledgeupgrad.com
+            </div>
+            <form method="post">{% csrf_token %}
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" name="name" required></div>
+                <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div>
+                <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div>
+                <div class="col-md-6"><label class="form-label">Interest</label><input class="form-control" name="interest" placeholder="Analytics, GenAI, Training..."></div>
+                <div class="col-12"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="5" required></textarea></div>
+                <div class="col-12"><button class="blueBtn" type="submit">Send Message</button></div>
+              </div>
+            </form>
+          {% else %}
+            <form method="post">{% csrf_token %}
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" name="name" required></div>
+                <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div>
+                <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div>
+                <div class="col-md-6"><label class="form-label">Interest</label><input class="form-control" name="interest" placeholder="Analytics, GenAI, Training..."></div>
+                <div class="col-12"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="5" required></textarea></div>
+                <div class="col-12"><button class="blueBtn" type="submit">Send Message</button></div>
+              </div>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

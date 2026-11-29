@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from django.utils import timezone
 from django.db.models import Q
+from django.core.mail import send_mail
+from django.conf import settings
 
 from blog.models import BlogPost
 from .models import Course
@@ -23,7 +25,37 @@ def services(request):
 
 
 def contact(request):
-    return render(request, "core/contact.html")
+    submitted = False
+    error = False
+    if request.method == "POST":
+        name     = request.POST.get("name", "").strip()
+        email    = request.POST.get("email", "").strip()
+        phone    = request.POST.get("phone", "").strip()
+        interest = request.POST.get("interest", "").strip()
+        message  = request.POST.get("message", "").strip()
+
+        subject = f"New Enquiry from {name} — KnowledgeUpgrad"
+        body = (
+            f"Name:     {name}\n"
+            f"Email:    {email}\n"
+            f"Phone:    {phone}\n"
+            f"Interest: {interest}\n\n"
+            f"Message:\n{message}"
+        )
+        try:
+            send_mail(
+                subject,
+                body,
+                settings.DEFAULT_FROM_EMAIL,
+                # delivers to both the business inbox AND your Gmail
+                ["contact@knowledgeupgrad.com", "knowledgeupgrad06@gmail.com"],
+                fail_silently=False,
+            )
+            submitted = True
+        except Exception:
+            error = True
+
+    return render(request, "core/contact.html", {"submitted": submitted, "error": error})
 
 
 def enrollment(request):
