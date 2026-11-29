@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us - KnowledgeUpgrad{% endblock %}
+{% block content %}
+<section class="inner-banner">
+    <img src="{% static 'images/pexels-pixabay-356056.jpg' %}" alt="About KnowledgeUpgrad">
+    <div class="container">
+        <h1>About Us</h1>
+    </div>
+</section>
+<section class="section-pad">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <img src="{% static 'images/about-thumb.png' %}" class="img-fluid rounded-4" alt="KnowledgeUpgrad">
+            </div>
+            <div class="col-lg-7">
+                <span class="section-eyebrow">About KnowledgeUpgrad</span>
+                <h2 class="section-title">Technology and education aligned with real-world needs</h2>
+                <p class="lead">KnowledgeUpgrad is a forward-thinking company at the intersection of IT services and
+                    edtech innovation.</p>
+                <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                        <div class="why-item">
+                            <h5>Smart IT Solutions</h5>
+                            <p class="mb-0">Scalable apps, automation and digital growth tools.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="why-item">
+                            <h5>Future-Ready Learning</h5>
+                            <p class="mb-0">AI, ML and technology courses aligned with industry demand.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-5">
+            <h2>Our Journey</h2>
+            <p class="lead">We began with a vision to close the gap between traditional education and real industry
+                needs. Through hands-on projects and expert mentorship, we help students and organizations build
+                future-ready capabilities.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

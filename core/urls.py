@@ -1,0 +1,19 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("about-us/", views.about, name="about"),
+    path("services/", views.services, name="services"),
+    path("contact-us/", views.contact, name="contact"),
+    path("enrollment/", views.enrollment, name="enrollment"),
+    path("blog/", views.blog, name="blog"),
+    path("blog/<slug:slug>/", views.blog_detail, name="blog_detail"),
+
+    path("analytics_automation/", views.analytics_automation, name="analytics_automation"),
+    path("genai_db_assistant/", views.genai_db_assistant, name="genai_db_assistant"),
+    path("genai_finance_insights/", views.genai_finance_insights, name="genai_finance_insights"),
+    path("ml_classification_model/", views.ml_classification_model, name="ml_classification_model"),
+    path("courses/<slug:slug>/", views.course_detail, name="course_detail"),
+]

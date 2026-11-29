@@ -1,0 +1,42 @@
+.learnMoreBtn {
+  background-color: #a040f5;
+  color: #fff;
+  padding: 8px 20px; /* reduced padding */
+  border: none;
+  border-radius: 999px;
+  font-size: 14px; /* slightly smaller text */
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  transition: all 0.3s ease;
+  line-height: 1.2; /* compact */
+}
+
+.learnMoreBtn:hover {
+  opacity: 0.9;
+  color: #fff;
+  text-decoration: none;
+}
+
+.enrollBtn {
+  background: linear-gradient(90deg, #a040f5 0%, #367cf5 100%);
+  color: #fff;
+  padding: 8px 20px; /* reduced padding */
+  border: none;
+  border-radius: 999px;
+  font-size: 14px; /* slightly smaller text */
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); /* softer shadow */
+  line-height: 1.2; /* compact */
+}
+
+.enrollBtn:hover {
+  opacity: 0.9;
+  color: #fff;
+  text-decoration: none;
+}

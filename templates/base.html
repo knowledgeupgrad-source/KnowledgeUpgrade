@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KnowledgeUpgrad - Empowering learners with expert-curated content, practical resources, and career guidance.">
+  <title>{% block title %}KnowledgeupGrad{% endblock %}</title>
+  <link rel="icon" href="{% static 'favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/media.css' %}">
+  <link rel="stylesheet" href="{% static 'css/knowledgeupgrad.css' %}">
+  <link rel="stylesheet" href="{% static 'css/header.css' %}">
+  {% block extra_head %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/react-layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/fractal-layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/scroll-reveal.css' %}">
+</head>
+<body>
+  <header class="mainHeader">
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand p-0" href="{% url 'home' %}"><img src="{% static 'images/logo.png' %}" alt="KnowledgeUpgrad"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Innovation &amp; Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'blog' %}">Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4 col-12 pe-md-5">
+          <div class="footerLinks">
+            <div class="logo mb-3">
+              <a href="{% url 'home' %}"><img src="{% static 'images/logo.png' %}" alt="KnowledgeUpgrad"></a>
+            </div>
+            <p>Empowering businesses and individuals through technology and education.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="footerLinks">
+            <h3>Company</h3>
+            <ul class="unorderList">
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About Us</a></li>
+              <li><a href="{% url 'services' %}">Services</a></li>
+              <li><a href="{% url 'blog' %}">Blog</a></li>
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-2 col-6">
+          <div class="footerLinks">
+            <h3>Information</h3>
+            <ul class="unorderList">
+              <li><a href="/analytics_automation/">Analytics</a></li>
+              <li><a href="/genai_db_assistant/">GenAI DB</a></li>
+              <li><a href="/genai_finance_insights/">Finance AI</a></li>
+              <li><a href="/ml_classification_model/">ML Models</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-3 col-12">
+          <div class="footerLinks">
+            <h3>Get In Touch</h3>
+            <p><strong>Phone:</strong><br><a href="tel:+918810319545">+91 8810319545</a></p>
+            <p><strong>Email:</strong><br><a href="mailto:contact@knowledgeupgrad.com">contact@knowledgeupgrad.com</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="copyright">
+    <div class="container">
+      <div class="footer_copy_content">© {% now "Y" %} KnowledgeUpgrad. All Rights Reserved.</div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/scroll-reveal.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

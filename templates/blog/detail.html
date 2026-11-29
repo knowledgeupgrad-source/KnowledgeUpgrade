@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - KnowledgeUpgrad{% endblock %}
+{% block content %}
+<section>
+  <article class="container" style="max-width:760px">
+    <div class="text-muted mb-2">{{ post.category }} · {{ post.published_at|date:"M d, Y" }}</div>
+    <h1>{{ post.title }}</h1>
+    {% if post.featured_image %}<img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="my-4" style="width:100%;max-height:500px;object-fit:cover">{% endif %}
+    {% if post.excerpt %}<p class="lead">{{ post.excerpt }}</p>{% endif %}
+    <div>{{ post.content|linebreaks }}</div>
+    {% if post.source_link %}<p class="mt-4"><a class="blueBtn" href="{{ post.source_link }}" target="_blank" rel="noreferrer">Source</a></p>{% endif %}
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}KnowledgeUpgrad - Home{% endblock %}
+
+{% block content %}
+<section class="ku-slider">
+  <div class="ku-slide ku-slide-active">
+    <img src="{% static 'images/editorial/hero-ai.jpg' %}" alt="Artificial intelligence technology">
+  </div>
+  <div class="ku-slide">
+    <img src="{% static 'images/pexels-pixabay-356056.jpg' %}" alt="Education and growth">
+  </div>
+  <div class="ku-slide">
+    <img src="{% static 'images/pexels-pixabay-270557.jpg' %}" alt="Knowledge and future skills">
+  </div>
+  <div class="ku-slider-overlay"></div>
+  <div class="ku-visual-stage" aria-hidden="true">
+    <div class="ku-orb ku-orb-one"></div>
+    <div class="ku-orb ku-orb-two"></div>
+    <div class="ku-grid-plane"></div>
+    <div class="ku-visual-card ku-visual-card-main">
+      <div class="ku-ai-image-stack">
+        <img class="ku-ai-image ku-ai-image-active" src="{% static 'images/genai-db.png' %}" alt="AI database assistant">
+        <img class="ku-ai-image" src="{% static 'images/genai.jpg' %}" alt="AI technology illustration">
+        <img class="ku-ai-image" src="{% static 'images/ai-ml.png' %}" alt="Artificial intelligence illustration">
+        <img class="ku-ai-image" src="{% static 'images/genai-industry-app.png' %}" alt="Generative AI application">
+      </div>
+      <div class="ku-ai-scanline"></div>
+      <div class="ku-ai-grid-overlay"></div>
+    </div>
+    <div class="ku-visual-card ku-visual-card-top"><span class="ku-visual-icon"><i class="fas fa-chart-line"></i></span><div><strong>AI Insights</strong><small>Live analytics</small></div></div>
+    <div class="ku-visual-card ku-visual-card-bottom"><span class="ku-visual-icon"><i class="fas fa-brain"></i></span><div><strong>GenAI Systems</strong><small>Enterprise ready</small></div></div>
+  </div>
+  <div class="container ku-hero-content">
+    <h1>Transformation <span>with</span><br>Knowledge &amp; Innovation</h1>
+    <h3>At KnowledgeUpgrad, we spark growth through powerful learning and future-focused skills. Stay sharp, stay ahead — because your next big move starts with what you know.</h3>
+    <ul class="ku-hero-actions">
+      <li><a href="{% url 'services' %}" class="ku-line-btn">EXPLORE</a></li>
+      <li><a href="{% url 'contact' %}" class="ku-color-btn">CONTACT US</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ku-about aboutUs mb-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-12 col-md-5"><div class="aboutUsThumb"><img src="{% static 'images/about-thumb.png' %}" alt="About KnowledgeUpgrad"></div></div>
+      <div class="col-12 col-md-7 pt-5 pr-5">
+        <div class="sectionHeading mb-3"><h3>About KnowledgeUpgrad</h3><h2>Empowering Businesses &amp; Individuals Through <span class="blueTxt d-block">Technology &amp; Education</span></h2></div>
+        <p class="para">KnowledgeUpgrad is a forward-thinking company at the intersection of IT services and edtech innovation. We deliver cutting-edge business solutions alongside real-world tech education — helping companies grow smarter and individuals become future-ready.</p>
+        <h4 class="mt-4">Our Core Offerings:</h4>
+        <ul class="para"><li>🖥️ <strong>Smart IT Solutions:</strong> Scalable apps, automation &amp; digital growth tools.</li><li>📘 <strong>Future-Ready Learning:</strong> AI, ML &amp; tech courses aligned with industry demand.</li><li>🧠 <strong>Real Projects, Real Skills:</strong> Build expertise through hands-on experience.</li><li>👥 <strong>Corporate Upskilling:</strong> Custom training that fuels innovation and performance.</li></ul>
+        <a href="{% url 'services' %}" class="colorBtn">Discover Our Services &amp; Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ku-explore explore">
+  <div class="container">
+    <div class="row align-items-center mb-3"><div class="col-md-6"><div class="sectionHeading"><h3>Explore</h3><h2>Innovations &amp; Services</h2></div></div><div class="col-md-6"><p class="m-0 para">At KnowledgeUpgrad, we build practical and future-ready solutions at the intersection of education and technology. Our innovative projects combine data science, automation, and GenAI to empower learners and institutions alike.</p></div></div>
+    <div class="row mt-5 g-4">
+      {% for course in courses %}
+      <div class="col-lg-3 col-md-6">
+        <div class="ku-color-card">
+          {% if course.featured_image %}
+          <img src="{{ course.featured_image.url }}" alt="{{ course.title }}">
+          {% else %}
+          <img src="{% static 'images/sql-python.png' %}" alt="{{ course.title }}">
+          {% endif %}
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.short_description|truncatewords:22 }}</p>
+          <div class="ku-card-date">
+            <i class="far fa-calendar-alt"></i> {{ course.published_at|date:"M d, Y" }}
+          </div>
+          <div class="ku-card-links">
+            <a href="{% url 'course_detail' course.slug %}">Learn More <i class="fas fa-long-arrow-alt-right"></i></a>
+            <a href="{% url 'enrollment' %}">Enroll now</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <p>No courses have been published yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="ku-explore explore">
+  <div class="container">
+    <div class="sectionHeading mb-5"><h3>Our</h3><h2>Core Services</h2></div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/case-studies.png' %}" alt="Data and Analytics"><h3>Data &amp; Analytics</h3><p>Data-driven strategy and implementation for smarter learning products.</p><div class="ku-card-links"><a href="{% url 'services' %}">Learn More</a></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/genai.png' %}" alt="GenAI Applications"><h3>GenAI Applications</h3><p>Integrating large language models into real-world educational workflows.</p><div class="ku-card-links"><a href="{% url 'services' %}">Learn More</a></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/ml-solutions.png' %}" alt="ML Model Development"><h3>ML Model Development</h3><p>From data analysis to model design and deployment.</p><div class="ku-card-links"><a href="{% url 'services' %}">Learn More</a></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/edtech-consulting.png' %}" alt="EdTech Consulting"><h3>EdTech Consulting</h3><p>Strategic guidance for scaling digital learning organizations.</p><div class="ku-card-links"><a href="{% url 'services' %}">Learn More</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ku-why whyUs">
+  <div class="container"><div class="sectionHeading"><h3>Why</h3><h2>Choose Us</h2></div><div class="row align-items-center"><div class="col-md-5 mb-4"><img src="{% static 'images/why-us.png' %}" alt="Why choose KnowledgeUpgrad" class="img-fluid"></div><div class="col-md-7"><div class="row g-4"><div class="col-md-6"><div class="ku-why-card"><img src="{% static 'images/result-driven.png' %}" alt=""><h3>Results Driven</h3><p>Delivering actionable insights with measurable ROI</p></div></div><div class="col-md-6"><div class="ku-why-card"><img src="{% static 'images/tech-driven.png' %}" alt=""><h3>Tech-Driven Creativity</h3><p>Delivering innovative solutions through modern technology</p></div></div><div class="col-md-6"><div class="ku-why-card"><img src="{% static 'images/industry.png' %}" alt=""><h3>Industry Agnostic</h3><p>Solutions designed for learners and organizations</p></div></div><div class="col-md-6"><div class="ku-why-card"><img src="{% static 'images/cost-efective.png' %}" alt=""><h3>Cost Effective</h3><p>High-value delivery with practical implementation</p></div></div></div></div></div></div>
+</section>
+{% endblock %}

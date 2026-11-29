@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Enrollment - KnowledgeUpgrad{% endblock %}
+{% block content %}
+<section class="page-hero-dark">
+    <div class="container text-center">
+        <span class="section-eyebrow text-info">Enrollment</span>
+        <h1 class="section-title text-white">Start your learning journey</h1>
+        <p class="lead text-light">Choose a future-ready program and submit your details.</p>
+    </div>
+</section>
+<section class="section-pad">
+    <div class="container" style="max-width:760px">
+        <div class="form-shell">
+            <form method="post">{% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name</label>
+                        <input class="form-control" name="name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email Address</label>
+                        <input class="form-control" type="email" name="email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phone Number</label>
+                        <input class="form-control" name="phone" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Program</label>
+                        <select class="form-control" name="program" required>
+                            <option>Analytics Automation</option>
+                            <option>GenAI DB Assistant</option>
+                            <option>GenAI Finance Insights</option>
+                            <option>ML Classification Model</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" name="message" rows="5"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button class="blueBtn" type="submit">Submit Enrollment</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

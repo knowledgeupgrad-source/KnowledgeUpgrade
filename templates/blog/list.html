@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}AI Weekly - KnowledgeUpgrad Blog{% endblock %}
+{% block content %}
+<section class="page-hero-dark">
+  <div class="container text-center">
+    <span class="section-eyebrow text-info">KnowledgeUpgrad Journal</span>
+    <h1 class="section-title text-white">AI Weekly</h1>
+    <p class="lead text-light">News, funding, jobs, launches and research worth knowing.</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container" style="max-width:960px">
+    <div class="row g-4">
+      {% for post in posts %}
+      <div class="col-md-6">
+        <article class="blog-card h-100">
+          {% if post.featured_image %}
+          <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+          {% else %}
+          <img src="{% static 'images/genai.jpg' %}" alt="{{ post.title }}">
+          {% endif %}
+          <div class="blog-card-body">
+            <div class="blog-meta">{{ post.category }} · {{ post.published_at|date:"M d, Y" }}</div>
+            <h2 class="h4 mt-2"><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h2>
+            {% if post.excerpt %}
+            <p>{{ post.excerpt|truncatewords:30 }}</p>
+            {% endif %}
+            <a class="blueBtn" href="{% url 'blog_detail' post.slug %}">Read Post</a>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="form-shell text-center">
+          <h2>No posts yet</h2>
+          <p class="mb-0">Posts published in Django admin appear here automatically.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
