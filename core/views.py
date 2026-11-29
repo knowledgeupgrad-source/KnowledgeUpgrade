@@ -34,22 +34,25 @@ def contact(request):
         interest = request.POST.get("interest", "").strip()
         message  = request.POST.get("message", "").strip()
 
-        subject = f"New Enquiry from {name} — KnowledgeUpgrad"
+        subject = f"New Enquiry from {name} ({email})"
         body = (
             f"Name:     {name}\n"
             f"Email:    {email}\n"
             f"Phone:    {phone}\n"
             f"Interest: {interest}\n\n"
-            f"Message:\n{message}"
+            f"Message:\n{message}\n\n"
+            f"---\n"
+            f"Reply directly to this email to respond to {name}.\n"
+            f"Their email: {email}"
         )
         try:
             from django.core.mail import EmailMessage
             msg = EmailMessage(
                 subject=subject,
                 body=body,
-                from_email=f"{name} <{settings.DEFAULT_FROM_EMAIL}>",
+                from_email=f"KnowledgeUpgrad <{settings.DEFAULT_FROM_EMAIL}>",
                 to=["contact@knowledgeupgrad.com", "knowledgeupgrad06@gmail.com"],
-                reply_to=[f"{name} <{email}>"],
+                reply_to=[email],
             )
             msg.send(fail_silently=False)
             submitted = True
