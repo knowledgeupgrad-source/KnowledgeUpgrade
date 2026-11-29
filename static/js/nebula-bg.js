@@ -8,11 +8,11 @@
 
   /* ── blob definitions ──────────────────────────────── */
   const BLOBS = [
-    { x: 0.18, y: 0.22, r: 0.38, hue: 248, sat: 72, lit: 42, speed: 0.00012, phase: 0.0  },
-    { x: 0.78, y: 0.18, r: 0.30, hue: 195, sat: 80, lit: 38, speed: 0.00009, phase: 1.4  },
-    { x: 0.55, y: 0.72, r: 0.34, hue: 270, sat: 65, lit: 36, speed: 0.00014, phase: 2.8  },
-    { x: 0.88, y: 0.65, r: 0.22, hue: 215, sat: 75, lit: 40, speed: 0.00010, phase: 0.9  },
-    { x: 0.12, y: 0.80, r: 0.20, hue: 290, sat: 60, lit: 34, speed: 0.00013, phase: 3.5  },
+    { x: 0.18, y: 0.22, r: 0.38, hue: 220, sat: 60, lit: 72, speed: 0.00012, phase: 0.0  },
+    { x: 0.78, y: 0.18, r: 0.30, hue: 195, sat: 55, lit: 76, speed: 0.00009, phase: 1.4  },
+    { x: 0.55, y: 0.72, r: 0.34, hue: 240, sat: 50, lit: 70, speed: 0.00014, phase: 2.8  },
+    { x: 0.88, y: 0.65, r: 0.22, hue: 210, sat: 55, lit: 74, speed: 0.00010, phase: 0.9  },
+    { x: 0.12, y: 0.80, r: 0.20, hue: 260, sat: 45, lit: 68, speed: 0.00013, phase: 3.5  },
   ];
 
   /* ── star field ────────────────────────────────────── */
@@ -69,9 +69,9 @@
         const lit  = b.lit  +  6 * Math.cos(t * b.speed * 1.5 + b.phase);
 
         const g = ctx.createRadialGradient(px, py, 0, px, py, radius);
-        g.addColorStop(0,   `hsla(${hue},${b.sat}%,${lit}%,0.22)`);
-        g.addColorStop(0.4, `hsla(${hue},${b.sat}%,${lit - 8}%,0.10)`);
-        g.addColorStop(1,   `hsla(${hue},${b.sat}%,${lit - 16}%,0.00)`);
+        g.addColorStop(0,   `hsla(${hue},${b.sat}%,${lit}%,0.35)`);
+        g.addColorStop(0.4, `hsla(${hue},${b.sat}%,${lit}%,0.14)`);
+        g.addColorStop(1,   `hsla(${hue},${b.sat}%,${lit}%,0.00)`);
 
         ctx.beginPath();
         ctx.ellipse(px, py, radius, radius * 0.72, t * b.speed * 0.4 + b.phase, 0, Math.PI * 2);
