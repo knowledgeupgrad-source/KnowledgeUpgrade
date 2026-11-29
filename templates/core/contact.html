@@ -2,7 +2,15 @@
 {% load static %}
 {% block title %}Contact Us - KnowledgeUpgrad{% endblock %}
 {% block content %}
-<section class="inner-banner"><img src="{% static 'images/pexels-picjumbo-com-55570-225232.jpg' %}" alt="Contact KnowledgeUpgrad"><div class="container"><h1>Contact Us</h1></div></section>
+<section class="inner-banner">
+  <img src="{% static 'images/pexels-picjumbo-com-55570-225232.jpg' %}" alt="Contact KnowledgeUpgrad">
+  <canvas class="inner-banner-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="inner-banner-eyebrow"><span class="ku-dot"></span>Get In Touch</div>
+    <h1>Contact Us</h1>
+    <p>Let's build something great together</p>
+  </div>
+</section>
 <section class="section-pad">
   <div class="container">
     <div class="row g-5">

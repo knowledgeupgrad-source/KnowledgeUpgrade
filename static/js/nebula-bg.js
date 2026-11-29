@@ -129,3 +129,58 @@
     init();
   }
 })();
+
+/* ── Inner banner mini-nebula canvases ───────────────── */
+(() => {
+  function initBannerCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    const blobs = [
+      { x: 0.25, y: 0.5,  hue: 248, r: 0.7,  speed: 0.0003, phase: 0 },
+      { x: 0.75, y: 0.45, hue: 195, r: 0.55, speed: 0.0004, phase: 2 },
+      { x: 0.5,  y: 0.6,  hue: 270, r: 0.5,  speed: 0.00025,phase: 4 },
+    ];
+    let w, h, raf, t = 0;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = canvas.width  = rect.width  || window.innerWidth;
+      h = canvas.height = rect.height || 320;
+    }
+
+    function loop() {
+      t += 16;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'screen';
+      blobs.forEach(b => {
+        const px = (b.x + 0.08 * Math.sin(t * b.speed + b.phase)) * w;
+        const py = (b.y + 0.06 * Math.cos(t * b.speed * 0.8 + b.phase)) * h;
+        const r  = b.r * Math.min(w, h) * (0.85 + 0.15 * Math.sin(t * b.speed * 2 + b.phase));
+        const g  = ctx.createRadialGradient(px, py, 0, px, py, r);
+        g.addColorStop(0,   `hsla(${b.hue},75%,55%,0.28)`);
+        g.addColorStop(0.5, `hsla(${b.hue},65%,40%,0.12)`);
+        g.addColorStop(1,   `hsla(${b.hue},55%,30%,0.00)`);
+        ctx.beginPath();
+        ctx.ellipse(px, py, r, r * 0.65, t * b.speed * 0.3 + b.phase, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+      });
+      ctx.globalCompositeOperation = 'source-over';
+      raf = requestAnimationFrame(loop);
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    resize();
+    window.addEventListener('resize', () => { cancelAnimationFrame(raf); resize(); loop(); });
+    loop();
+  }
+
+  function attachBanners() {
+    document.querySelectorAll('.inner-banner-canvas').forEach(initBannerCanvas);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachBanners);
+  } else {
+    attachBanners();
+  }
+})();
