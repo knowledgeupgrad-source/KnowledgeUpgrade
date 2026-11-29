@@ -135,9 +135,10 @@
   function initBannerCanvas(canvas) {
     const ctx = canvas.getContext('2d');
     const blobs = [
-      { x: 0.25, y: 0.5,  hue: 248, r: 0.7,  speed: 0.0003, phase: 0 },
-      { x: 0.75, y: 0.45, hue: 195, r: 0.55, speed: 0.0004, phase: 2 },
-      { x: 0.5,  y: 0.6,  hue: 270, r: 0.5,  speed: 0.00025,phase: 4 },
+      { x: 0.20, y: 0.5,  hue: 245, sat: 80, lit: 50, r: 0.75, speed: 0.0003,  phase: 0 },
+      { x: 0.80, y: 0.45, hue: 190, sat: 85, lit: 55, r: 0.60, speed: 0.0004,  phase: 2 },
+      { x: 0.50, y: 0.65, hue: 270, sat: 70, lit: 48, r: 0.55, speed: 0.00025, phase: 4 },
+      { x: 0.65, y: 0.30, hue: 215, sat: 75, lit: 52, r: 0.45, speed: 0.00035, phase: 1 },
     ];
     let w, h, raf, t = 0;
 
@@ -155,10 +156,11 @@
         const px = (b.x + 0.08 * Math.sin(t * b.speed + b.phase)) * w;
         const py = (b.y + 0.06 * Math.cos(t * b.speed * 0.8 + b.phase)) * h;
         const r  = b.r * Math.min(w, h) * (0.85 + 0.15 * Math.sin(t * b.speed * 2 + b.phase));
+        const hue = b.hue + 10 * Math.sin(t * b.speed * 2 + b.phase);
         const g  = ctx.createRadialGradient(px, py, 0, px, py, r);
-        g.addColorStop(0,   `hsla(${b.hue},75%,55%,0.28)`);
-        g.addColorStop(0.5, `hsla(${b.hue},65%,40%,0.12)`);
-        g.addColorStop(1,   `hsla(${b.hue},55%,30%,0.00)`);
+        g.addColorStop(0,   `hsla(${hue},${b.sat}%,${b.lit}%,0.55)`);
+        g.addColorStop(0.4, `hsla(${hue},${b.sat}%,${b.lit - 10}%,0.22)`);
+        g.addColorStop(1,   `hsla(${hue},${b.sat}%,${b.lit - 20}%,0.00)`);
         ctx.beginPath();
         ctx.ellipse(px, py, r, r * 0.65, t * b.speed * 0.3 + b.phase, 0, Math.PI * 2);
         ctx.fillStyle = g;
