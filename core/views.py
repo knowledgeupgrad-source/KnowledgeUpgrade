@@ -160,7 +160,7 @@ def chatbot(request):
 
     if missing_azure:
         return JsonResponse(
-            {"error": "The Azure OpenAI chatbot configuration is incomplete.", "missing": missing_azure},
+            {"error": "The chatbot configuration is incomplete.", "missing": missing_azure},
             status=503,
         )
 
