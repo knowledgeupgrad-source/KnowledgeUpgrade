@@ -153,6 +153,20 @@ def chatbot(request):
     if not all((azure_endpoint, azure_api_key, deployment, api_version)):
         return JsonResponse({"error": "The Azure OpenAI chatbot configuration is incomplete."}, status=503)
 
+    required_azure = {
+        "AZURE_OPENAI_ENDPOINT": azure_endpoint,
+        "AZURE_OPENAI_API_KEY": azure_api_key,
+        "OPENAI_GPT4_DEPLOYMENT_NAME": deployment,
+        "OPENAI_API_VERSION": api_version,
+    }
+    missing_azure = [name for name, value in required_azure.items() if not value]
+
+    if missing_azure:
+        return JsonResponse(
+            {"error": "The Azure OpenAI chatbot configuration is incomplete.", "missing": missing_azure},
+            status=503,
+        )
+
     today = timezone.localdate()
     courses = Course.objects.filter(
         is_published=True,
