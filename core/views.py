@@ -150,9 +150,6 @@ def chatbot(request):
     deployment = os.getenv("OPENAI_GPT4_DEPLOYMENT_NAME", "")
     api_version = os.getenv("OPENAI_API_VERSION", "").strip().strip('"').strip("'")
 
-    if not all((azure_endpoint, azure_api_key, deployment, api_version)):
-        return JsonResponse({"error": "The Azure OpenAI chatbot configuration is incomplete."}, status=503)
-
     required_azure = {
         "AZURE_OPENAI_ENDPOINT": azure_endpoint,
         "AZURE_OPENAI_API_KEY": azure_api_key,
