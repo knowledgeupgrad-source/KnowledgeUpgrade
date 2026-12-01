@@ -1,10 +1,11 @@
 from django.contrib import admin
+from django_summernote.admin import SummernoteModelAdmin
 
 from .models import BlogPost
 
 
 @admin.register(BlogPost)
-class BlogPostAdmin(admin.ModelAdmin):
+class BlogPostAdmin(SummernoteModelAdmin):
     list_display = ("title", "category", "author", "approval_status", "published_at", "is_published", "updated_at")
     list_filter = ("approval_status", "is_published", "category", "published_at")
     search_fields = ("title", "excerpt", "content")
@@ -12,6 +13,7 @@ class BlogPostAdmin(admin.ModelAdmin):
     date_hierarchy = "published_at"
     readonly_fields = ("created_at", "updated_at")
     list_per_page = 30
+    summernote_fields = ("content",)
 
     def save_model(self, request, obj, form, change):
         if obj.author is None:

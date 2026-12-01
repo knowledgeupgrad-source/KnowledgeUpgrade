@@ -18,7 +18,7 @@
     {% if post.featured_image %}
     <img class="blog-detail-image" src="{{ post.featured_image.url }}" alt="{{ post.title }}">
     {% endif %}
-    <div class="blog-content">{{ post.content|linebreaks }}</div>
+    <div class="blog-content">{{ post.content|safe }}</div>
     {% if post.source_link %}
     <p class="mt-5"><a class="blueBtn" href="{{ post.source_link }}" target="_blank" rel="noreferrer">Visit Source <i class="fas fa-external-link-alt"></i></a></p>
     {% endif %}

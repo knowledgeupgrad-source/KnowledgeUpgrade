@@ -23,6 +23,7 @@ from django.urls import include, path
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("core.urls")),
+    path("summernote/", include("django_summernote.urls")),
 ]
 
 if settings.DEBUG:

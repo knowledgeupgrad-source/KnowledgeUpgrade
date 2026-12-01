@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "blog",
     "core",
+    "django_summernote",
 ]
 
 MIDDLEWARE = [
