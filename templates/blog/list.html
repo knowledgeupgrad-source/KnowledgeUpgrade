@@ -6,11 +6,11 @@
   <canvas class="inner-banner-canvas" aria-hidden="true"></canvas>
   <div class="inner-banner-bg-text" aria-hidden="true"><span>INSIGHTS</span></div>
   <div class="inner-banner-floats" aria-hidden="true">
-    <span class="ibf ibf-1">GPT-6</span>
+    <span class="ibf ibf-1">AI &amp; Technology</span>
     <span class="ibf ibf-2">AI Agents</span>
-    <span class="ibf ibf-3">Research</span>
-    <span class="ibf ibf-4">Funding</span>
-    <span class="ibf ibf-5">Deep Learning</span>
+    <span class="ibf ibf-3">Markets</span>
+    <span class="ibf ibf-4">Finance</span>
+    <span class="ibf ibf-5">Economics</span>
   </div>
   <div class="container">
     <div class="inner-banner-eyebrow"><span class="ku-dot"></span>KnowledgeUpgrad Journal</div>
@@ -18,32 +18,42 @@
     <p>News, funding, jobs, launches and research worth knowing</p>
   </div>
 </section>
-<section class="section-pad">
-  <div class="container" style="max-width:960px">
-    <div class="row g-4">
+<section class="section-pad blog-list-section">
+  <div class="container">
+    <nav class="blog-category-nav" aria-label="Blog categories">
+      <a href="{% url 'blog' %}" class="blog-category-tab{% if not selected_category %} active{% endif %}">All Posts</a>
+      {% for value,label in categories %}
+      <a href="{% url 'blog' %}?category={{ value|urlencode }}" class="blog-category-tab{% if selected_category == value %} active{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="row g-4 mt-2">
       {% for post in posts %}
-      <div class="col-md-6">
+      <div class="col-lg-4 col-md-6">
         <article class="blog-card h-100">
-          {% if post.featured_image %}
-          <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
-          {% else %}
-          <img src="{% static 'images/genai.jpg' %}" alt="{{ post.title }}">
-          {% endif %}
-          <div class="blog-card-body">
-            <div class="blog-meta">{{ post.category }} · {{ post.published_at|date:"M d, Y" }}</div>
-            <h2 class="h4 mt-2"><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h2>
-            {% if post.excerpt %}
-            <p>{{ post.excerpt|truncatewords:30 }}</p>
+          <a class="blog-card-image" href="{% url 'blog_detail' post.slug %}">
+            {% if post.featured_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+            {% else %}
+            <img src="{% static 'images/genai.jpg' %}" alt="{{ post.title }}">
             {% endif %}
-            <a class="blueBtn" href="{% url 'blog_detail' post.slug %}">Read Post</a>
+          </a>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span>{{ post.category }}</span>
+              <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"M d, Y" }}</time>
+            </div>
+            <h2><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h2>
+            {% if post.excerpt %}<p>{{ post.excerpt|truncatewords:22 }}</p>{% endif %}
+            <a class="blog-read-link" href="{% url 'blog_detail' post.slug %}">Read article <i class="fas fa-arrow-right"></i></a>
           </div>
         </article>
       </div>
       {% empty %}
       <div class="col-12">
         <div class="form-shell text-center">
-          <h2>No posts yet</h2>
-          <p class="mb-0">Posts published in Django admin appear here automatically.</p>
+          <h2>No posts in this category</h2>
+          <p class="mb-0">Choose another category or publish a post in Django admin.</p>
         </div>
       </div>
       {% endfor %}

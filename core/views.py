@@ -67,8 +67,20 @@ def enrollment(request):
 
 
 def blog(request):
-    posts = BlogPost.objects.filter(is_published=True, approval_status="approved", published_at__lte=timezone.now())
-    return render(request, "blog/list.html", {"posts": posts})
+    selected_category = request.GET.get("category", "").strip()
+    posts = BlogPost.objects.filter(
+        is_published=True,
+        approval_status="approved",
+        published_at__lte=timezone.now(),
+    )
+    if selected_category:
+        posts = posts.filter(category=selected_category)
+
+    return render(request, "blog/list.html", {
+        "posts": posts,
+        "categories": BlogPost.CATEGORY_CHOICES,
+        "selected_category": selected_category,
+    })
 
 
 def blog_detail(request, slug):
@@ -110,7 +122,3 @@ def course_detail(request, slug):
         from django.http import Http404
         raise Http404("Course not found")
     return render(request, "core/course_detail.html", {"course": course})
-
-
-def edtech_consulting(request):
-    return render(request, "core/edtech_consulting.html")

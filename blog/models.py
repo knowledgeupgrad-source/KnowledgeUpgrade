@@ -4,13 +4,34 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 
+CATEGORY_CHOICES = (
+    ("AI & Machine Learning", "AI & Machine Learning"),
+    ("Data Analytics", "Data Analytics"),
+    ("GenAI & LLM", "GenAI & LLM"),
+    ("Finance", "Finance"),
+    ("Economics", "Economics"),
+    ("Stock Market", "Stock Market"),
+    ("Investing", "Investing"),
+    ("Personal Finance", "Personal Finance"),
+    ("FinTech", "FinTech"),
+    ("Business & Startups", "Business & Startups"),
+    ("Crypto & Digital Assets", "Crypto & Digital Assets"),
+    ("EdTech", "EdTech"),
+    ("Career & Jobs", "Career & Jobs"),
+    ("Industry News", "Industry News"),
+    ("Tutorials", "Tutorials"),
+)
+
+
 class BlogPost(models.Model):
+    CATEGORY_CHOICES = CATEGORY_CHOICES
+
     title = models.CharField(max_length=240)
     slug = models.SlugField(max_length=260, unique=True, blank=True)
     excerpt = models.TextField(blank=True)
     content = models.TextField()
     featured_image = models.ImageField(upload_to="blog/", blank=True, null=True)
-    category = models.CharField(max_length=100, default="AI News")
+    category = models.CharField(max_length=100, default="AI News", choices=CATEGORY_CHOICES)
     source_link = models.URLField(blank=True)
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="blog_posts", null=True, blank=True)
     approval_status = models.CharField(max_length=20, choices=(("draft", "Draft"), ("approved", "Approved"), ("rejected", "Rejected")), default="approved")

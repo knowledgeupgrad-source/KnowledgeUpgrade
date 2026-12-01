@@ -1,14 +1,27 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} - KnowledgeUpgrad{% endblock %}
 {% block content %}
-<section>
-  <article class="container" style="max-width:760px">
-    <div class="text-muted mb-2">{{ post.category }} · {{ post.published_at|date:"M d, Y" }}</div>
+<section class="blog-detail-hero">
+  <div class="container blog-detail-wrap">
+    <a class="blog-back-link" href="{% url 'blog' %}?category={{ post.category|urlencode }}"><i class="fas fa-arrow-left"></i> Back to {{ post.category }}</a>
+    <span class="blog-detail-category">{{ post.category }}</span>
     <h1>{{ post.title }}</h1>
-    {% if post.featured_image %}<img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="my-4" style="width:100%;max-height:500px;object-fit:cover">{% endif %}
-    {% if post.excerpt %}<p class="lead">{{ post.excerpt }}</p>{% endif %}
-    <div>{{ post.content|linebreaks }}</div>
-    {% if post.source_link %}<p class="mt-4"><a class="blueBtn" href="{{ post.source_link }}" target="_blank" rel="noreferrer">Source</a></p>{% endif %}
+    {% if post.excerpt %}<p class="blog-detail-lead">{{ post.excerpt }}</p>{% endif %}
+    <div class="blog-detail-meta">
+      <span>{{ post.author.get_full_name|default:post.author.username|default:"KnowledgeUpgrad" }}</span>
+      <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"F d, Y" }}</time>
+    </div>
+  </div>
+</section>
+<section class="section-pad blog-detail-section">
+  <article class="container blog-detail-wrap">
+    {% if post.featured_image %}
+    <img class="blog-detail-image" src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+    {% endif %}
+    <div class="blog-content">{{ post.content|linebreaks }}</div>
+    {% if post.source_link %}
+    <p class="mt-5"><a class="blueBtn" href="{{ post.source_link }}" target="_blank" rel="noreferrer">Visit Source <i class="fas fa-external-link-alt"></i></a></p>
+    {% endif %}
   </article>
 </section>
 {% endblock %}
