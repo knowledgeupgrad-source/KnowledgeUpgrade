@@ -110,3 +110,7 @@ def course_detail(request, slug):
         from django.http import Http404
         raise Http404("Course not found")
     return render(request, "core/course_detail.html", {"course": course})
+
+
+def edtech_consulting(request):
+    return render(request, "core/edtech_consulting.html")
