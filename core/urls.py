@@ -16,4 +16,6 @@ urlpatterns = [
     path("genai_finance_insights/", views.genai_finance_insights, name="genai_finance_insights"),
     path("ml_classification_model/", views.ml_classification_model, name="ml_classification_model"),
     path("courses/<slug:slug>/", views.course_detail, name="course_detail"),
+    path("api/chatbot/", views.chatbot, name="chatbot"),
+    path("edtech_consulting/", views.edtech_consulting, name="edtech_consulting"),
 ]

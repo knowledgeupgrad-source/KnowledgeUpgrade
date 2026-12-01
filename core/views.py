@@ -7,6 +7,12 @@ from django.conf import settings
 from blog.models import BlogPost
 from .models import Course
 
+import json
+import os
+import urllib.request
+import urllib.error
+from django.http import JsonResponse
+
 
 def home(request):
     today = timezone.localdate()
@@ -122,3 +128,142 @@ def course_detail(request, slug):
         from django.http import Http404
         raise Http404("Course not found")
     return render(request, "core/course_detail.html", {"course": course})
+
+
+def chatbot(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST request required."}, status=405)
+
+    try:
+        payload = json.loads(request.body or "{}")
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Invalid JSON request."}, status=400)
+
+    message = str(payload.get("message", "")).strip()
+    if not message:
+        return JsonResponse({"error": "Please enter a message."}, status=400)
+    if len(message) > 2000:
+        return JsonResponse({"error": "Message is too long."}, status=400)
+
+    azure_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
+    azure_api_key = os.getenv("AZURE_OPENAI_API_KEY", "")
+    deployment = os.getenv("OPENAI_GPT4_DEPLOYMENT_NAME", "")
+    api_version = os.getenv("OPENAI_API_VERSION", "").strip().strip('"').strip("'")
+
+    if not all((azure_endpoint, azure_api_key, deployment, api_version)):
+        return JsonResponse({"error": "The Azure OpenAI chatbot configuration is incomplete."}, status=503)
+
+    today = timezone.localdate()
+    courses = Course.objects.filter(
+        is_published=True,
+        published_at__lte=timezone.now(),
+    ).filter(Q(end_date__isnull=True) | Q(end_date__gte=today))
+
+    course_context = "\n".join(
+        f"- {course.title}: {course.short_description}"
+        for course in courses[:20]
+    )
+    blog_posts = BlogPost.objects.filter(
+        is_published=True,
+        approval_status="approved",
+        published_at__lte=timezone.now(),
+    )[:20]
+    blog_context = "\n".join(
+        f"- {post.title}: {post.excerpt or post.category}" for post in blog_posts
+    )
+
+    knowledge_context = f"""
+KnowledgeUpgrad is a technology and education company offering IT services, practical training,
+EdTech solutions, analytics, GenAI, machine learning, database assistants, and finance insights.
+
+Contact: +91 9889890316
+Email: contact@knowledgeupgrad.com
+Website pages: Home, About Us, Innovation & Services, Blog, Contact Us, Enrollment.
+
+Published courses:
+{course_context or '- No courses currently published.'}
+
+Recent blog posts:
+{blog_context or '- No posts currently published.'}
+
+Available service areas:
+- Analytics Automation
+- GenAI DB Assistant
+- GenAI Finance Insights
+- ML Classification Model
+- EdTech Consulting
+"""
+
+    request_body = {
+        "temperature": 0.3,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are the official KnowledgeUpgrad website assistant. Answer only using the provided "
+                    "website knowledge. Be concise, helpful, accurate, and friendly. If a question is not "
+                    "covered by the website context, say that you do not have that information and suggest "
+                    "contacting KnowledgeUpgrad at contact@knowledgeupgrad.com or +91 9889890316. Do not invent "
+                    "courses, prices, dates, policies, or partnerships.\n\n" + knowledge_context
+                ),
+            },
+            {"role": "user", "content": message},
+        ],
+    }
+
+    from urllib.parse import quote, urlencode
+    azure_url = (
+        f"{azure_endpoint}/openai/deployments/{quote(deployment, safe='')}"
+        f"/chat/completions?{urlencode({'api-version': api_version})}"
+    )
+
+    api_request = urllib.request.Request(
+        azure_url,
+        data=json.dumps(request_body).encode("utf-8"),
+        headers={
+            "api-key": azure_api_key,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+
+    fallback_answer = None
+    lower_message = message.lower()
+
+    if any(word in lower_message for word in ("contact", "phone", "email", "reach", "support")):
+        fallback_answer = "You can contact KnowledgeUpgrad by email at contact@knowledgeupgrad.com or by phone at +91 9889890316."
+    elif any(word in lower_message for word in ("course", "training", "learn", "enroll", "enrol")):
+        if courses.exists():
+            course_names = ", ".join(course.title for course in courses[:8])
+            fallback_answer = f"KnowledgeUpgrad currently offers: {course_names}. Visit the Services or Enrollment page for more information."
+        else:
+            fallback_answer = "Please visit the Services page or contact us for information about current courses and enrollment."
+    elif any(word in lower_message for word in ("service", "analytics", "genai", "machine learning", "ml", "edtech", "database", "finance")):
+        fallback_answer = (
+            "KnowledgeUpgrad offers Analytics Automation, GenAI DB Assistant, GenAI Finance Insights, "
+            "ML Classification Model, and EdTech Consulting. Use the Services page to explore each option."
+        )
+    elif any(word in lower_message for word in ("blog", "article", "news", "category")):
+        fallback_answer = "You can explore KnowledgeUpgrad articles on the Blog page and filter posts by their categories."
+    elif any(word in lower_message for word in ("hello", "hi", "hey", "who are you")):
+        fallback_answer = "Hello! I can help you explore KnowledgeUpgrad courses, services, blog content, enrollment, and contact information."
+
+    if fallback_answer is None:
+        fallback_answer = (
+            "I can help with KnowledgeUpgrad courses, services, enrollment, blog topics, and contact details. "
+            "For other information, please email contact@knowledgeupgrad.com or call +91 9889890316."
+        )
+
+    try:
+        with urllib.request.urlopen(api_request, timeout=30) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        answer = result["choices"][0]["message"]["content"].strip()
+        return JsonResponse({"answer": answer})
+    except urllib.error.HTTPError:
+        return JsonResponse({"answer": fallback_answer})
+    except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError):
+        return JsonResponse({"answer": fallback_answer})
+
+
+def edtech_consulting(request):
+    return render(request, "core/edtech_consulting.html")

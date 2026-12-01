@@ -124,5 +124,101 @@
     })();
   </script>
   {% block extra_js %}{% endblock %}
+
+  <!-- KnowledgeUpgrad chatbot -->
+  <div class="ku-chatbot" id="ku-chatbot">
+    <button class="ku-chatbot-toggle" id="ku-chatbot-toggle" type="button" aria-label="Open KnowledgeUpgrad assistant" aria-expanded="false">
+      <i class="fas fa-comments"></i>
+    </button>
+    <section class="ku-chatbot-panel" id="ku-chatbot-panel" aria-label="KnowledgeUpgrad assistant" hidden>
+      <header class="ku-chatbot-header">
+        <div class="ku-chatbot-brand">
+          <span class="ku-chatbot-avatar"><i class="fas fa-robot"></i></span>
+          <div>
+            <strong>KnowledgeUpgrad Assistant</strong>
+            <span class="ku-chatbot-online"><b></b> Online</span>
+          </div>
+        </div>
+        <button type="button" id="ku-chatbot-close" aria-label="Close assistant"><i class="fas fa-times"></i></button>
+      </header>
+      <div class="ku-chatbot-messages" id="ku-chatbot-messages">
+        <div class="message-row bot">
+          <div class="message-bubble">Hello! How can I help you today?</div>
+        </div>
+      </div>
+      <form class="ku-chatbot-form" id="ku-chatbot-form">
+        {% csrf_token %}
+        <input id="ku-chatbot-input" name="message" type="text" maxlength="2000" placeholder="Ask a question..." autocomplete="off" required>
+        <button type="submit" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </section>
+  </div>
+  <script>
+    (function(){
+      var widget = document.getElementById('ku-chatbot');
+      if (!widget) return;
+
+      var toggle = document.getElementById('ku-chatbot-toggle');
+      var closeButton = document.getElementById('ku-chatbot-close');
+      var panel = document.getElementById('ku-chatbot-panel');
+      var form = document.getElementById('ku-chatbot-form');
+      var input = document.getElementById('ku-chatbot-input');
+      var messages = document.getElementById('ku-chatbot-messages');
+
+      function setOpen(open) {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) input.focus();
+      }
+
+      function appendMessage(text, type) {
+        var row = document.createElement('div');
+        row.className = 'message-row ' + type;
+        var bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        bubble.textContent = text;
+        row.appendChild(bubble);
+        messages.appendChild(row);
+        messages.scrollTop = messages.scrollHeight;
+        return bubble;
+      }
+
+      toggle.addEventListener('click', function(){ setOpen(panel.hidden); });
+      closeButton.addEventListener('click', function(){ setOpen(false); });
+
+      form.addEventListener('submit', async function(event){
+        event.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+
+        appendMessage(text, 'user');
+        input.value = '';
+        input.disabled = true;
+        var loading = appendMessage('Thinking...', 'bot loading');
+
+        try {
+          var csrf = form.querySelector('[name=csrfmiddlewaretoken]').value;
+          var response = await fetch('{% url "chatbot" %}', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': csrf
+            },
+            body: JSON.stringify({ message: text })
+          });
+          var data = await response.json();
+          loading.remove();
+          if (!response.ok) throw new Error(data.error || 'Unable to answer right now.');
+          appendMessage(data.answer, 'bot');
+        } catch (error) {
+          loading.remove();
+          appendMessage(error.message || 'The assistant is temporarily unavailable.', 'bot');
+        } finally {
+          input.disabled = false;
+          input.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
