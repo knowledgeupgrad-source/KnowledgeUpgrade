@@ -773,38 +773,57 @@ nav#mainNav .nav-link:hover {
   body { padding-top: 68px; }
   #mainNav { min-height: 68px; }
   #navbarSupportedContent {
-    background: #060f1a;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    width: min(320px, calc(100vw - 48px));
+    height: calc(100dvh - 68px);
+    padding: 18px 16px;
+    transform: translateX(-105%);
+    transition: transform 240ms ease;
+    z-index: 1100;
   }
-  nav#mainNav .nav-item > a {
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    color: #ffffff !important;
+
+  #navbarSupportedContent.show,
+  #navbarSupportedContent.active {
+    display: block;
+    transform: translateX(0);
   }
-  .ku-slider { height: 680px; min-height: 680px; max-height: 680px; }
-  .ku-slide { left: 0; width: 100%; border-radius: 0; }
-  .ku-slider-overlay {
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(8,15,30,0.55) 40%,
-      var(--ku-dark) 100%
-    );
+
+  #mainNav .navbar-brand img {
+    max-width: 190px;
+    max-height: 48px;
   }
-  .ku-hero-content { left: 0; width: 100%; max-width: 100%; padding: 0 24px; }
-  .ku-hero-content h1 { font-size: 42px; }
-  .ku-hero-content h3 { font-size: 15px; }
-  .ku-hero-stats { gap: 14px; }
-  .ku-hero-stat strong { font-size: 22px; }
-  .ku-hero-actions { flex-direction: row; gap: 10px; }
-  .ku-visual-stage { display: none; }
-  .ku-hero-eyebrow { font-size: 10px; }
+
+  #mainNav .navbar-toggler {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 @media (max-width: 575px) {
-  .ku-slider { height: 100svh; min-height: 580px; max-height: 820px; }
-  .ku-hero-content h1 { font-size: 34px; }
-  .ku-hero-stats { flex-wrap: wrap; }
-  .ku-line-btn, .ku-color-btn { min-width: 120px; min-height: 46px; font-size: 12px; }
+  .ku-chatbot-panel {
+    left: 12px;
+    right: 12px;
+    bottom: 76px;
+    width: auto;
+    max-width: none;
+    height: min(620px, calc(100dvh - 88px));
+  }
+
+  .ku-chatbot-header {
+    min-height: 64px;
+    padding: 10px 12px;
+  }
+
+  .ku-chatbot-messages {
+    min-height: 120px;
+    max-height: none;
+  }
+
+  .ku-chatbot-form {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
 }
 
 /* The shared brand artwork includes its complete KU mark and tagline; preserve the full image. */
@@ -1170,15 +1189,26 @@ nav#mainNav .nav-link:hover {
   }
 
   .ku-chatbot-panel {
+    left: 12px;
     right: 12px;
     bottom: 76px;
-    width: calc(100vw - 24px);
-    max-width: calc(100vw - 24px);
-    max-height: calc(100dvh - 92px);
+    width: auto;
+    max-width: none;
+    height: min(620px, calc(100dvh - 88px));
+  }
+
+  .ku-chatbot-header {
+    min-height: 64px;
+    padding: 10px 12px;
   }
 
   .ku-chatbot-messages {
-    max-height: calc(100dvh - 230px);
+    min-height: 120px;
+    max-height: none;
+  }
+
+  .ku-chatbot-form {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
   }
 }
 
