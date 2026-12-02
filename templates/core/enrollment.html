@@ -11,6 +11,19 @@
 <section class="section-pad">
     <div class="container" style="max-width:760px">
         <div class="form-shell">
+            {% if submitted %}
+                <div style="padding:30px;text-align:center;">
+                    <i class="fas fa-check-circle" style="font-size:48px;color:#4a4ae8;"></i>
+                    <h3 style="margin-top:16px;">Thank you for contacting us!</h3>
+                    <p>We will contact you soon.</p>
+                </div>
+            {% elif error %}
+                <div style="padding:16px;background:#fff3cd;border-radius:8px;margin-bottom:20px;">
+                    <strong>Something went wrong.</strong> Please try again or email us directly at contact@knowledgeupgrad.com
+                </div>
+            {% endif %}
+
+            {% if not submitted %}
             <form method="post">{% csrf_token %}
                 <div class="row g-3">
                     <div class="col-md-6">
@@ -43,6 +56,7 @@
                     </div>
                 </div>
             </form>
+            {% endif %}
         </div>
     </div>
 </section>

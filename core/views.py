@@ -8,10 +8,14 @@ from blog.models import BlogPost
 from .models import Course
 
 import json
+import logging
 import os
 import urllib.request
 import urllib.error
 from django.http import JsonResponse
+
+
+logger = logging.getLogger(__name__)
 
 
 def home(request):
@@ -62,14 +66,56 @@ def contact(request):
             )
             msg.send(fail_silently=False)
             submitted = True
-        except Exception:
+        except Exception as exc:
+            logger.exception("Contact email could not be sent: %s", exc)
             error = True
 
     return render(request, "core/contact.html", {"submitted": submitted, "error": error})
 
 
 def enrollment(request):
-    return render(request, "core/enrollment.html")
+    submitted = False
+    error = False
+
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        email = request.POST.get("email", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        program = request.POST.get("program", "").strip()
+        message = request.POST.get("message", "").strip()
+
+        subject = f"New Enrollment Request: {program} — {name}"
+        body = (
+            f"Name: {name}\n"
+            f"Email: {email}\n"
+            f"Phone: {phone}\n"
+            f"Program: {program}\n\n"
+            f"Message:\n{message}\n\n"
+            "---\n"
+            f"Reply directly to this email to respond to {name}.\n"
+            f"Their email: {email}"
+        )
+
+        try:
+            from django.core.mail import EmailMessage
+
+            mail = EmailMessage(
+                subject=subject,
+                body=body,
+                from_email=f"KnowledgeUpgrad <{settings.DEFAULT_FROM_EMAIL}>",
+                to=["contact@knowledgeupgrad.com", settings.CONTACT_EMAIL],
+                reply_to=[email],
+            )
+            mail.send(fail_silently=False)
+            submitted = True
+        except Exception as exc:
+            logger.exception("Enrollment email could not be sent: %s", exc)
+            error = True
+
+    return render(request, "core/enrollment.html", {
+        "submitted": submitted,
+        "error": error,
+    })
 
 
 def blog(request):
