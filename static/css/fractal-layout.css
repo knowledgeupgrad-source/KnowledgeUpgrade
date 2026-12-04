@@ -1048,3 +1048,171 @@ nav#mainNav .nav-link:hover {
   border-color: rgba(125, 211, 252, 0.75);
   box-shadow: 0 22px 50px rgba(4, 30, 74, 0.28);
 }
+
+/* ── KnowledgeUpgrad chatbot layout ─────────────────────── */
+.ku-chatbot {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1250;
+}
+
+.ku-chatbot-toggle {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #38bdf8, #0e4a92);
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(7, 40, 86, 0.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.ku-chatbot-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 88px;
+  width: 380px;
+  height: min(560px, calc(100dvh - 112px));
+  max-width: calc(100vw - 40px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(4, 20, 48, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ku-chatbot-panel[hidden] { display: none !important; }
+
+.ku-chatbot-header {
+  min-height: 68px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #092c62, #0e4a92);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.ku-chatbot-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ku-chatbot-avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ku-chatbot-brand div { display: flex; flex-direction: column; min-width: 0; }
+.ku-chatbot-header strong { color: #fff; font-size: 14px; white-space: nowrap; }
+.ku-chatbot-online { color: #cbd5e1; font-size: 12px; }
+.ku-chatbot-online b { background: #22c55e; }
+.ku-chatbot-header button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
+
+.ku-chatbot-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8fafc;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ku-chatbot-form {
+  flex: 0 0 auto;
+  min-height: 62px;
+  padding: 10px;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ku-chatbot-form input {
+  height: 42px;
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.ku-chatbot-form button {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 0;
+  border-radius: 12px;
+  background: #0e4a92;
+  color: #fff;
+}
+
+.message-row { max-width: 82%; }
+.message-row.bot { align-self: flex-start; }
+.message-row.user { align-self: flex-end; }
+.message-bubble {
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  border-radius: 14px;
+  word-break: break-word;
+}
+.message-row.bot .message-bubble { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; }
+.message-row.user .message-bubble { background: #0e4a92; color: #fff; }
+
+.ku-chatbot-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ku-chatbot-prompts button {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 575px) {
+  .ku-chatbot { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .ku-chatbot-toggle { width: 54px; height: 54px; }
+  .ku-chatbot-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(78dvh, 620px);
+    max-width: none;
+    border-width: 1px 0 0;
+    border-radius: 18px 18px 0 0;
+  }
+  .ku-chatbot-header { min-height: 64px; padding: 10px 12px; }
+  .ku-chatbot-messages { padding: 12px; }
+  .ku-chatbot-form { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .message-row { max-width: 88%; }
+}
