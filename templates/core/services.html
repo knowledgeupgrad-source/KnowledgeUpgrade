@@ -1,24 +1,56 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Innovation & Services - KnowledgeUpgrad{% endblock %}
+{% block title %}All Services - KnowledgeUpgrad{% endblock %}
 {% block content %}
-<section class="inner-banner">
-  <img src="{% static 'images/pexels-hillaryfox-1595385.jpg' %}" alt="">
-  <canvas class="inner-banner-canvas" aria-hidden="true"></canvas>
-  <div class="inner-banner-bg-text" aria-hidden="true"><span>INNOVATE</span></div>
-  <div class="inner-banner-floats" aria-hidden="true">
-    <span class="ibf ibf-1">GenAI</span>
-    <span class="ibf ibf-2">ML Models</span>
-    <span class="ibf ibf-3">Analytics</span>
-    <span class="ibf ibf-4">Automation</span>
-    <span class="ibf ibf-5">LLM</span>
-  </div>
+<section class="page-hero-dark analytics-hero">
   <div class="container">
-    <div class="inner-banner-eyebrow"><span class="ku-dot"></span>What We Build</div>
-    <h1>Innovation &amp; Services</h1>
-    <p>Future-ready AI, ML and EdTech solutions</p>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="section-eyebrow text-info">AI &amp; EdTech Services</span>
+        <h1 class="section-title text-white">AI solutions and practical learning for real-world growth.</h1>
+        <p class="lead text-light">Explore our analytics, generative AI, machine learning, finance intelligence and EdTech consulting services—all in one place.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="blueBtn" href="{% url 'contact' %}?request=ai-consultation">Request a Consultation</a>
+          <a class="analytics-secondary-btn" href="#ai-solutions">Explore Solutions</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <img src="{% static 'images/genai-industry-app.png' %}" class="img-fluid rounded-4" alt="Business AI solutions">
+      </div>
+    </div>
   </div>
 </section>
-<section class="section-pad"><div class="container"><div class="row align-items-end mb-5"><div class="col-lg-7"><span class="section-eyebrow">Explore</span><h2 class="section-title">Our EdTech Innovations</h2></div><div class="col-lg-5"><p class="lead">Future-ready projects combining data science, automation and GenAI.</p></div></div><div class="row g-4">{% for course in courses %}<div class="col-lg-3 col-md-6"><div class="course-card">{% if course.featured_image %}<img src="{{ course.featured_image.url }}" alt="{{ course.title }}">{% else %}<img src="{% static 'images/sql-python.png' %}" alt="{{ course.title }}">{% endif %}<div class="body"><h3>{{ course.title }}</h3><p>{{ course.short_description|truncatewords:24 }}</p><a href="{% url 'course_detail' course.slug %}">Learn More</a></div></div></div>{% empty %}<div class="col-12"><p>No courses have been published yet.</p></div>{% endfor %}</div></div></section>
-<section class="section-pad" style="background:var(--soft)"><div class="container"><div class="text-center mb-5"><span class="section-eyebrow">Our</span><h2 class="section-title">Core Services</h2></div><div class="row g-4"><div class="col-lg-3 col-md-6"><div class="service-card"><img src="{% static 'images/case-studies.png' %}" alt="Analytics Automation"><div class="body"><h3>Analytics Automation</h3><a href="{% url 'analytics_automation' %}">Learn More</a></div></div></div><div class="col-lg-3 col-md-6"><div class="service-card"><img src="{% static 'images/genai-db.png' %}" alt="GenAI DB Assistant"><div class="body"><h3>GenAI DB Assistant</h3><a href="{% url 'genai_db_assistant' %}">Learn More</a></div></div></div><div class="col-lg-3 col-md-6"><div class="service-card"><img src="{% static 'images/genai-finance.png' %}" alt="GenAI Finance Insights"><div class="body"><h3>GenAI Finance Insights</h3><a href="{% url 'genai_finance_insights' %}">Learn More</a></div></div></div><div class="col-lg-3 col-md-6"><div class="service-card"><img src="{% static 'images/classification-model.png' %}" alt="ML Classification Model"><div class="body"><h3>ML Classification Model</h3><a href="{% url 'ml_classification_model' %}">Learn More</a></div></div></div></div></div></section>
+
+<section class="section-pad analytics-proof" id="ai-solutions">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">Choose a Solution</span>
+      <h2 class="section-title">AI, analytics and EdTech services together</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6"><article class="analytics-story-card"><span>Analytics</span><h3>Automate reporting and performance monitoring</h3><p>Connect data sources, clean repeated workflows and deliver trusted dashboards or alerts to the people who need them.</p><a class="colorBtn mt-3" href="{% url 'analytics_automation' %}">Explore Analytics Automation</a></article></div>
+      <div class="col-lg-6"><article class="analytics-story-card featured"><span>Generative AI</span><h3>Chat with your company database</h3><p>Help teams ask questions in plain English and receive accurate, explainable answers from approved business data.</p><a class="colorBtn mt-3" href="{% url 'genai_db_assistant' %}">Explore the DB Assistant</a></article></div>
+      <div class="col-lg-6"><article class="analytics-story-card"><span>Finance Intelligence</span><h3>Turn financial data into faster insight</h3><p>Summarize reports, identify trends and surface anomalies before they become costly decisions.</p><a class="colorBtn mt-3" href="{% url 'genai_finance_insights' %}">Explore Finance Insights</a></article></div>
+      <div class="col-lg-6"><article class="analytics-story-card"><span>Machine Learning</span><h3>Predict and automate repeatable decisions</h3><p>Build, evaluate and deploy classification models that support operations, risk or customer workflows.</p><a class="colorBtn mt-3" href="{% url 'ml_classification_model' %}">Explore ML Solutions</a></article></div>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-12"><article class="analytics-story-card featured"><div class="row align-items-center g-4"><div class="col-md-8"><span>EdTech &amp; AI Consulting</span><h3>Modernize learning programs and training operations</h3><p>Improve course delivery, learner support, platform workflows and AI-enabled education with a practical implementation plan.</p></div><div class="col-md-4 text-md-end"><a class="colorBtn" href="{% url 'edtech_consulting' %}">Explore EdTech Consulting</a></div></div></article></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad analytics-process">
+  <div class="container">
+    <div class="text-center mb-5"><span class="section-eyebrow">How We Work</span><h2 class="section-title">From use case to working prototype</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">01</span><h4>Discover</h4><p>Define the problem, stakeholders, available data and success measure.</p></article></div>
+      <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">02</span><h4>Prototype</h4><p>Build a focused solution quickly and validate it against real workflows.</p></article></div>
+      <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">03</span><h4>Deploy</h4><p>Improve reliability, integrate systems and plan a secure path to production.</p></article></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad analytics-outcomes">
+  <div class="container"><div class="analytics-cta-panel"><div><span class="section-eyebrow text-info">Book a Free Demo</span><h2>Have a process you want to improve with AI?</h2></div><a class="blueBtn" href="{% url 'contact' %}?request=ai-consultation">Talk to Our Team</a></div></div>
+</section>
 {% endblock %}

@@ -18,4 +18,7 @@ urlpatterns = [
     path("courses/<slug:slug>/", views.course_detail, name="course_detail"),
     path("api/chatbot/", views.chatbot, name="chatbot"),
     path("edtech_consulting/", views.edtech_consulting, name="edtech_consulting"),
+    path("privacy-policy/", views.privacy_policy, name="privacy_policy"),
+    path("terms/", views.terms, name="terms"),
+    path("refund-policy/", views.refund_policy, name="refund_policy"),
 ]

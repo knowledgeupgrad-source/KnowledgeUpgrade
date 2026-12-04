@@ -65,18 +65,11 @@
     <div class="ku-hero-eyebrow">
       <span class="ku-dot"></span>AI &amp; Machine Learning Platform
     </div>
-    <h1>Transformation <span>with</span><br>Knowledge &amp; Innovation</h1>
-    <h3>At KnowledgeUpgrad, we spark growth through powerful learning and future-focused skills. Stay sharp, stay ahead — because your next big move starts with what you know.</h3>
+    <h1>Live AI/ML training <span>&amp;</span><br>AI solutions that deliver real results</h1>
+    <h3>Learn from practitioners. Build deployable projects. Upgrade your career or transform your business with practical AI solutions.</h3>
     <ul class="ku-hero-actions listInline">
-      <li><a href="{% url 'services' %}" class="ku-line-btn">EXPLORE</a></li>
-      <li><a href="{% url 'contact' %}" class="ku-color-btn">CONTACT US</a></li>
-    </ul>
-    <ul class="ku-hero-stats">
-      <li class="ku-hero-stat"><strong>5+</strong><small>Courses</small></li>
-      <li class="ku-stat-divider" aria-hidden="true"></li>
-      <li class="ku-hero-stat"><strong>50+</strong><small>Learners</small></li>
-      <li class="ku-stat-divider" aria-hidden="true"></li>
-      <li class="ku-hero-stat"><strong>5+</strong><small>AI Projects</small></li>
+      <li><a href="#live-classes" class="ku-line-btn">View Live Classes</a></li>
+      <li><a href="{% url 'services' %}" class="ku-color-btn">View All Services</a></li>
     </ul>
   </div>
 </section>
@@ -96,9 +89,9 @@
   </div>
 </section>
 
-<section class="ku-explore explore">
+<section class="ku-explore explore" id="live-classes">
   <div class="container">
-    <div class="row align-items-center mb-3"><div class="col-md-6"><div class="sectionHeading"><h3>Explore</h3><h2>Innovations &amp; Services</h2></div></div><div class="col-md-6"><p class="m-0 para">At KnowledgeUpgrad, we build practical and future-ready solutions at the intersection of education and technology. Our innovative projects combine data science, automation, and GenAI to empower learners and institutions alike.</p></div></div>
+    <div class="row align-items-center mb-3"><div class="col-md-6"><div class="sectionHeading"><h3>Explore</h3><h2>Live Classes</h2></div></div><div class="col-md-6"><p class="m-0 para">Join practical, live AI and technology batches built around real projects and guided mentorship.</p></div></div>
     <div class="row mt-5 g-4">
       {% for course in courses %}
       <div class="col-lg-3 col-md-6">
@@ -121,7 +114,7 @@
       </div>
       {% empty %}
       <div class="col-12">
-        <p>No courses have been published yet.</p>
+        <p>No live classes have been published yet.</p>
       </div>
       {% endfor %}
     </div>
@@ -132,10 +125,10 @@
   <div class="container">
     <div class="sectionHeading mb-5"><h3>Our</h3><h2>Core Services</h2></div>
     <div class="row g-4">
-      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/case-studies.png' %}" alt="Data and Analytics"><h3>Data &amp; Analytics</h3><p>Data-driven strategy and implementation for smarter learning products.</p><div class="ku-card-links"><a href="{% url 'analytics_automation' %}">Learn More</a></div></div></div>
-      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/genai.png' %}" alt="GenAI Applications"><h3>GenAI Applications</h3><p>Integrating large language models into real-world educational workflows.</p><div class="ku-card-links"><a href="{% url 'genai_db_assistant' %}">Learn More</a></div></div></div>
-      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/ml-solutions.png' %}" alt="ML Model Development"><h3>ML Model Development</h3><p>From data analysis to model design and deployment.</p><div class="ku-card-links"><a href="{% url 'ml_classification_model' %}">Learn More</a></div></div></div>
-      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/edtech-consulting.png' %}" alt="EdTech Consulting"><h3>EdTech Consulting</h3><p>Strategic guidance for scaling digital learning organizations.</p><div class="ku-card-links"><a href="{% url 'edtech_consulting' %}">Learn More</a></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/case-studies.png' %}" alt="Analytics Automation"><h3>Analytics Automation</h3><p>Turn business data into reliable reports, dashboards and repeatable decisions.</p><div class="ku-card-links"><a href="{% url 'analytics_automation' %}">Request a Consultation</a></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/genai.png' %}" alt="GenAI Assistant"><h3>Chat with Your Data</h3><p>Ask your company database questions in plain English and get explainable answers.</p><div class="ku-card-links"><a href="{% url 'genai_db_assistant' %}">Request a Consultation</a></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/ml-solutions.png' %}" alt="ML Model Development"><h3>Predictive ML Systems</h3><p>Build and deploy models that classify, forecast and automate important decisions.</p><div class="ku-card-links"><a href="{% url 'ml_classification_model' %}">Request a Consultation</a></div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="ku-color-card"><img src="{% static 'images/edtech-consulting.png' %}" alt="AI Consulting"><h3>Practical AI Consulting</h3><p>Define the use case, prototype quickly and plan a secure path to production.</p><div class="ku-card-links"><a href="{% url 'edtech_consulting' %}">Request a Consultation</a></div></div></div>
     </div>
   </div>
 </section>

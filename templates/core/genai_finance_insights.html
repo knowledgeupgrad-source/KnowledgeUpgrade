@@ -1,4 +1,22 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}GenAI Finance Insights - KnowledgeUpgrad{% endblock %}
-{% block content %}<section class="page-hero-dark"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="section-eyebrow text-info">GenAI Solution</span><h1 class="section-title text-white">GenAI Finance Insights</h1><p class="lead text-light">Turn complex financial data into clear summaries, trends and decisions.</p><a class="blueBtn" href="{% url 'contact' %}">Contact Us</a></div><div class="col-lg-6"><img src="{% static 'images/genai-finance.png' %}" class="img-fluid rounded-4" alt="GenAI Finance Insights"></div></div></div></section><section class="section-pad"><div class="container"><div class="row g-4"><div class="col-md-4"><div class="why-item"><h4>Data Summaries</h4><p>Convert reports into concise explanations.</p></div></div><div class="col-md-4"><div class="why-item"><h4>Trend Analysis</h4><p>Spot patterns, anomalies and opportunities.</p></div></div><div class="col-md-4"><div class="why-item"><h4>Decision Support</h4><p>Explore scenarios with clear evidence.</p></div></div></div></div></section>{% endblock %}
+{% block content %}
+<section class="page-hero-dark analytics-hero">
+  <div class="container"><div class="row align-items-center g-5">
+    <div class="col-lg-6"><span class="section-eyebrow text-info">Finance Intelligence</span><h1 class="section-title text-white">Turn complex financial data into clear decisions.</h1><p class="lead text-light">Summarize reports, spot trends and explain anomalies so finance and leadership teams can respond sooner.</p><div class="d-flex flex-wrap gap-3 mt-4"><a class="blueBtn" href="{% url 'contact' %}?request=finance-consultation">Request a Consultation</a><a class="analytics-secondary-btn" href="#finance-outcome">See the Outcome</a><a class="analytics-secondary-btn" href="{% url 'contact' %}?request=demo&service=GenAI%20Finance%20Insights">View Demo</a></div></div>
+    <div class="col-lg-6"><img src="{% static 'images/genai-finance.png' %}" class="img-fluid rounded-4" alt="Generative AI finance insights"></div>
+  </div></div>
+</section>
+<section class="section-pad analytics-proof"><div class="container"><div class="row g-4">
+  <div class="col-lg-4"><div class="analytics-story-card"><span>01 — Problem</span><h3>Reports are slow to interpret</h3><p>Financial teams spend time collecting context and translating large reports before action is possible.</p></div></div>
+  <div class="col-lg-4"><div class="analytics-story-card featured"><span>02 — Solution</span><h3>AI-assisted analysis</h3><p>Approved financial data is summarized, compared and analyzed with clear sources and explanations.</p></div></div>
+  <div class="col-lg-4"><div class="analytics-story-card" id="finance-outcome"><span>03 — Outcome</span><h3>Earlier, evidence-based action</h3><p>Stakeholders understand changes, exceptions and likely follow-up steps without reading every report manually.</p></div></div>
+</div></div></section>
+<section class="section-pad analytics-process"><div class="container"><div class="text-center mb-5"><span class="section-eyebrow">What It Includes</span><h2 class="section-title">Financial insight with a clear trail</h2></div><div class="row g-4">
+  <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">01</span><h4>Data Summaries</h4><p>Convert structured reports and statements into concise, decision-ready explanations.</p></article></div>
+  <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">02</span><h4>Trend Analysis</h4><p>Identify changes, patterns and exceptions against relevant periods or benchmarks.</p></article></div>
+  <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">03</span><h4>Decision Support</h4><p>Present scenarios and evidence while keeping human review at the center.</p></article></div>
+</div></div></section>
+<section class="section-pad analytics-outcomes"><div class="container"><div class="analytics-cta-panel"><div><span class="section-eyebrow text-info">Explore a practical pilot</span><h2>Which financial report would benefit from faster insight?</h2></div><a class="blueBtn" href="{% url 'contact' %}?request=finance-consultation">Request a Consultation</a></div></div></section>
+{% endblock %}

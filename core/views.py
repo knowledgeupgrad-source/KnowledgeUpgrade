@@ -37,6 +37,10 @@ def services(request):
 def contact(request):
     submitted = False
     error = False
+    requested_service = request.GET.get("service", "")
+    if request.GET.get("request") == "demo":
+        requested_service = requested_service or "Free Demo"
+
     if request.method == "POST":
         name     = request.POST.get("name", "").strip()
         email    = request.POST.get("email", "").strip()
@@ -70,7 +74,7 @@ def contact(request):
             logger.exception("Contact email could not be sent: %s", exc)
             error = True
 
-    return render(request, "core/contact.html", {"submitted": submitted, "error": error})
+    return render(request, "core/contact.html", {"submitted": submitted, "error": error, "requested_service": requested_service})
 
 
 def enrollment(request):
@@ -145,12 +149,12 @@ def blog_detail(request, slug):
 
 def analytics_automation(request):
     modules = (
-        ("Project Kickoff & Data Flow", "Understand business problems and analytics pipelines."),
-        ("SQL for Analytics", "Master joins, views, CTEs and window functions."),
-        ("Python for ETL", "Clean, transform and load data with reusable scripts."),
-        ("Database Design", "Design normalized schemas and connect Python to PostgreSQL."),
-        ("Dashboarding", "Build and deploy interactive dashboards."),
-        ("Final Integration", "Optimize, document and prepare for technical interviews."),
+        ("Business & Data Flow", "Map the decisions, metrics and source systems your team depends on."),
+        ("Reporting Automation", "Replace repeated exports and manual spreadsheets with reliable scheduled reports."),
+        ("Data Preparation", "Clean, validate and transform data into consistent business-ready datasets."),
+        ("Analytics Data Model", "Create clear definitions and structures that keep every dashboard consistent."),
+        ("Interactive Dashboards", "Give leaders and teams an accessible view of trends, exceptions and performance."),
+        ("Production & Monitoring", "Deploy the workflow, track quality and support ongoing business changes."),
     )
     return render(request, "core/analytics_automation.html", {"modules": modules})
 
@@ -324,3 +328,15 @@ Available service areas:
 
 def edtech_consulting(request):
     return render(request, "core/edtech_consulting.html")
+
+
+def privacy_policy(request):
+    return render(request, "core/privacy_policy.html")
+
+
+def terms(request):
+    return render(request, "core/terms.html")
+
+
+def refund_policy(request):
+    return render(request, "core/refund_policy.html")

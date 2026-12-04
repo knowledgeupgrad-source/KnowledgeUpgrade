@@ -799,6 +799,10 @@ nav#mainNav .nav-link:hover {
     width: 44px;
     height: 44px;
   }
+
+  .analytics-hero { text-align: left; }
+  .analytics-hero-image { margin-top: 8px; }
+  .analytics-cta-panel { align-items: flex-start; flex-direction: column; }
 }
 
 @media (max-width: 575px) {
@@ -824,6 +828,13 @@ nav#mainNav .nav-link:hover {
   .ku-chatbot-form {
     padding-bottom: max(10px, env(safe-area-inset-bottom));
   }
+
+  .analytics-hero { padding: 58px 0 48px; }
+  .analytics-hero .section-title { font-size: 38px; }
+  .analytics-story-card { padding: 22px; }
+  .analytics-module-card h4 { min-height: 0; }
+  .analytics-cta-panel { padding: 24px 20px; }
+  .analytics-cta-panel h2 { font-size: 28px; }
 }
 
 /* The shared brand artwork includes its complete KU mark and tagline; preserve the full image. */
@@ -938,340 +949,102 @@ nav#mainNav .nav-link:hover {
   box-shadow: 0 16px 42px rgba(4, 10, 18, 0.24);
 }
 
-@media (max-width: 991px) {
-  .page-hero-dark {
-    min-height: auto;
-    padding: 72px 0;
-  }
+.analytics-hero { min-height: 560px; }
+.analytics-hero-image { position: relative; }
+.analytics-hero-image::before {
+  content: "";
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  right: -8%;
+  bottom: -8%;
+  border-radius: 24px;
+  background: rgba(56, 189, 248, 0.13);
 }
-
-/* =========================================================
-   KnowledgeUpgrad Chatbot — Clean Alignment & No Extra Space
-   ========================================================= */
-.ku-chatbot {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1200;
-  margin: 0;
-  padding: 0;
-}
-
-.ku-chatbot-toggle {
-  width: 56px;
-  height: 56px;
-  border: 0;
-  border-radius: 50%;
-  background: #0e4a92;
-  color: #fff;
-  box-shadow: 0 12px 28px rgba(4, 10, 18, 0.35);
-  font-size: 21px;
-  cursor: pointer;
+.analytics-hero-image img { position: relative; width: 100%; max-height: 420px; object-fit: cover; }
+.analytics-secondary-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
 }
-
-.ku-chatbot-panel {
-  position: fixed;
-  right: 20px;
-  bottom: 88px;
-  width: 380px;
-  max-width: calc(100vw - 40px);
-  max-height: calc(100dvh - 108px);
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  background: #f8fafc;
-  box-shadow: 0 20px 44px rgba(4, 10, 18, 0.32);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.analytics-secondary-btn:hover { color: #fff; border-color: #38bdf8; }
+.analytics-proof { background: #f7fafc; }
+.analytics-story-card {
+  height: 100%;
+  padding: 28px;
+  border: 1px solid #dde6f1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(15, 55, 104, 0.08);
 }
-
-.ku-chatbot-panel[hidden] {
-  display: none !important;
+.analytics-story-card.featured { border-color: #38bdf8; box-shadow: 0 18px 48px rgba(14, 116, 184, 0.14); }
+.analytics-story-card span { color: #2373b9; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.analytics-story-card h3 { margin: 12px 0 10px; color: #092c62; font-size: 24px; }
+.analytics-story-card p { margin: 0; color: #526176; }
+.analytics-process { background: #eef5fb; }
+.analytics-module-card { position: relative; padding: 30px 26px 26px; color: #fff; }
+.analytics-module-card h4 { min-height: 52px; color: #fff; }
+.analytics-module-card p { color: #cbdcf3; }
+.analytics-module-number {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  place-items: center;
+  border: 1px solid rgba(125,211,252,.5);
+  border-radius: 50%;
+  color: #7dd3fc;
+  font-weight: 800;
 }
-
-.ku-chatbot-header {
-  margin: 0 !important;
-  padding: 14px 16px;
-  min-height: 72px;
-  flex: 0 0 auto;
+.analytics-outcomes { background: #fff; }
+.analytics-cta-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, #0b3b75, #0e4a92);
+  gap: 32px;
+  padding: 38px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #092c62, #0e4a92);
   color: #fff;
 }
+.analytics-cta-panel h2 { max-width: 720px; margin: 8px 0 0; color: #fff; }
+.analytics-cta-panel .blueBtn { flex: 0 0 auto; }
 
-.ku-chatbot-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
+@media (max-width: 991px) {
+  .analytics-hero { text-align: left; }
+  .analytics-hero-image { margin-top: 8px; }
+  .analytics-cta-panel { align-items: flex-start; flex-direction: column; }
 }
-
-.ku-chatbot-avatar {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  border-radius: 50%;
-  background: #2699fb;
-  color: #0b2545;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-}
-
-.ku-chatbot-brand div {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.ku-chatbot-header strong {
-  font-size: 15px;
-  line-height: 1.25;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ku-chatbot-online {
-  margin-top: 2px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #cbd5e1;
-  font-size: 12px;
-  line-height: 1.2;
-}
-
-.ku-chatbot-online b {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-radius: 50%;
-  background: #22c55e;
-  display: inline-block;
-}
-
-.ku-chatbot-header button {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
-  margin: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ku-chatbot-messages {
-  flex: 1 1 auto;
-  min-height: 180px;
-  max-height: 360px;
-  padding: 16px;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: #f8fafc;
-  overflow-y: auto;
-}
-
-.ku-chatbot-bot-row,
-.ku-chatbot-time,
-.ku-chatbot-suggestions,
-.ku-chatbot-welcome {
-  display: none;
-}
-
-.message-row {
-  display: flex;
-  flex-direction: column;
-  max-width: 82%;
-  margin: 0;
-}
-
-.message-row.bot {
-  align-self: flex-start;
-}
-
-.message-row.user {
-  align-self: flex-end;
-}
-
-.message-bubble {
-  padding: 11px 14px;
-  font-size: 14px;
-  line-height: 1.45;
-  border-radius: 14px;
-  word-wrap: break-word;
-}
-
-.message-row.bot .message-bubble {
-  background: #ffffff;
-  color: #1e293b;
-  border: 1px solid #e2e8f0;
-  border-top-left-radius: 4px;
-}
-
-.message-row.user .message-bubble {
-  background: #0e4a92;
-  color: #ffffff;
-  border-top-right-radius: 4px;
-}
-
-.ku-chatbot-form {
-  flex: 0 0 auto;
-  padding: 10px 12px;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-top: 1px solid #e2e8f0;
-  background: #ffffff;
-}
-
-.ku-chatbot-form input {
-  flex: 1 1 auto;
-  height: 40px;
-  min-width: 0;
-  padding: 0 12px;
-  margin: 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #f8fafc;
-  color: #1e293b;
-  font-size: 14px;
-  outline: none;
-}
-
-.ku-chatbot-form input:focus {
-  background: #ffffff;
-  border-color: #0e4a92;
-  box-shadow: 0 0 0 3px rgba(14, 74, 146, 0.12);
-}
-
-.ku-chatbot-form button {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  margin: 0;
-  border: none;
-  border-radius: 10px;
-  background: #0e4a92;
-  color: #fff;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 @media (max-width: 575px) {
-  .ku-chatbot {
-    right: 12px;
-    bottom: 12px;
-  }
-
-  .ku-chatbot-toggle {
-    width: 52px;
-    height: 52px;
-  }
-
-  .ku-chatbot-panel {
-    left: 12px;
-    right: 12px;
-    bottom: 76px;
-    width: auto;
-    max-width: none;
-    height: min(620px, calc(100dvh - 88px));
-  }
-
-  .ku-chatbot-header {
-    min-height: 64px;
-    padding: 10px 12px;
-  }
-
-  .ku-chatbot-messages {
-    min-height: 120px;
-    max-height: none;
-  }
-
-  .ku-chatbot-form {
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-  }
+  .analytics-hero { padding: 58px 0 48px; }
+  .analytics-hero .section-title { font-size: 38px; }
+  .analytics-story-card { padding: 22px; }
+  .analytics-module-card h4 { min-height: 0; }
+  .analytics-cta-panel { padding: 24px 20px; }
+  .analytics-cta-panel h2 { font-size: 28px; }
 }
 
-/* Rich-text blog content */
-.blog-content {
-  font-size: 18px;
-  line-height: 1.82;
-  color: #334155;
+.module-card h4,
+.analytics-module-card h4 {
+  color: #ffffff !important;
 }
 
-.blog-content h2,
-.blog-content h3,
-.blog-content h4 {
-  margin: 36px 0 14px;
-  color: #111827;
-  line-height: 1.25;
+.module-card p,
+.analytics-module-card p {
+  color: #dbeafe !important;
 }
 
-.blog-content h2 { font-size: 34px; }
-.blog-content h3 { font-size: 26px; }
-.blog-content h4 { font-size: 21px; }
-
-.blog-content p { margin: 0 0 20px; }
-.blog-content a { color: #3042fb; text-decoration: underline; }
-.blog-content ul,
-.blog-content ol { margin: 0 0 22px; padding-left: 24px; }
-.blog-content li { margin-bottom: 8px; }
-
-.blog-content blockquote {
-  margin: 28px 0;
-  padding: 18px 22px;
-  border-left: 4px solid #38bdf8;
-  border-radius: 0 12px 12px 0;
-  background: #f5f7fb;
-  color: #475569;
+.analytics-module-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.blog-content img,
-.blog-content table,
-.blog-content iframe,
-.blog-content video {
-  max-width: 100%;
-  height: auto;
-}
-
-.blog-content img { border-radius: 14px; }
-.blog-content table { width: 100%; margin: 24px 0; border-collapse: collapse; }
-.blog-content th,
-.blog-content td { padding: 10px 12px; border: 1px solid #dfe4ea; }
-
-.blog-content pre,
-.blog-content code {
-  border-radius: 8px;
-  background: #111827;
-  color: #e2e8f0;
-}
-
-.blog-content code { padding: 2px 5px; }
-.blog-content pre { padding: 16px; overflow-x: auto; }
-.blog-content pre code { padding: 0; }
-
-@media (max-width: 575px) {
-  .blog-content { font-size: 16px; }
-  .blog-content h2 { font-size: 28px; }
-  .blog-content h3 { font-size: 23px; }
+.analytics-module-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 211, 252, 0.75);
+  box-shadow: 0 22px 50px rgba(4, 30, 74, 0.28);
 }

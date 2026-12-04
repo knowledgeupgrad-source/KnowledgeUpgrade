@@ -24,7 +24,7 @@
     <div class="row g-5">
       <div class="col-lg-5">
         <span class="section-eyebrow">Get in touch</span>
-        <h2 class="section-title">Let's build what comes next</h2>
+        {% if requested_service %}<h2 class="section-title">Request a {{ requested_service }} demo</h2>{% else %}<h2 class="section-title">Let's build what comes next</h2>{% endif %}
         <p class="lead">Speak with our team about AI solutions, technology training and digital transformation.</p>
         <p><i class="fas fa-phone me-2 text-primary"></i> +91 9889890316</p>
         <p><i class="fas fa-envelope me-2 text-primary"></i> contact@knowledgeupgrad.com</p>
@@ -46,7 +46,7 @@
                 <div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" name="name" required></div>
                 <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div>
                 <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div>
-                <div class="col-md-6"><label class="form-label">Interest</label><input class="form-control" name="interest" placeholder="Analytics, GenAI, Training..."></div>
+                <div class="col-md-6"><label class="form-label">Interest</label><input class="form-control" name="interest" value="{{ requested_service|default:'' }}" placeholder="Analytics, GenAI, Training..."></div>
                 <div class="col-12"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="5" required></textarea></div>
                 <div class="col-12"><button class="blueBtn" type="submit">Send Message</button></div>
               </div>
@@ -57,7 +57,7 @@
                 <div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" name="name" required></div>
                 <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required></div>
                 <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div>
-                <div class="col-md-6"><label class="form-label">Interest</label><input class="form-control" name="interest" placeholder="Analytics, GenAI, Training..."></div>
+                <div class="col-md-6"><label class="form-label">Interest</label><input class="form-control" name="interest" value="{{ requested_service|default:'' }}" placeholder="Analytics, GenAI, Training..."></div>
                 <div class="col-12"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="5" required></textarea></div>
                 <div class="col-12"><button class="blueBtn" type="submit">Send Message</button></div>
               </div>

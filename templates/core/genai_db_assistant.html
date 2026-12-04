@@ -1,4 +1,38 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}GenAI DB Assistant - KnowledgeUpgrad{% endblock %}
-{% block content %}<section class="page-hero-dark"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="section-eyebrow text-info">GenAI Solution</span><h1 class="section-title text-white">GenAI DB Assistant</h1><p class="lead text-light">Ask database questions in natural language and receive accurate, explainable results.</p><a class="blueBtn" href="{% url 'contact' %}">Contact Us</a></div><div class="col-lg-6"><img src="{% static 'images/genai-db.png' %}" class="img-fluid rounded-4" alt="GenAI DB Assistant"></div></div></div></section><section class="section-pad"><div class="container"><div class="row g-4"><div class="col-md-4"><div class="why-item"><h4>Natural Language</h4><p>Convert questions into SQL safely and clearly.</p></div></div><div class="col-md-4"><div class="why-item"><h4>Connected Data</h4><p>Explore structured database records with context.</p></div></div><div class="col-md-4"><div class="why-item"><h4>Explainable Output</h4><p>Understand what was queried and why.</p></div></div></div></div></section>{% endblock %}
+{% block content %}
+<section class="page-hero-dark analytics-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-eyebrow text-info">GenAI Solution</span>
+        <h1 class="section-title text-white">Chat with your company database in plain English.</h1>
+        <p class="lead text-light">Give teams secure, explainable answers from structured business data—without waiting for SQL queries or complex reports.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="blueBtn" href="{% url 'contact' %}?request=db-assistant-demo">Request a Demo</a>
+          <a class="analytics-secondary-btn" href="#db-outcome">See the Outcome</a>
+          <a class="analytics-secondary-btn" href="{% url 'contact' %}?request=demo&service=GenAI%20DB%20Assistant">View Demo</a>
+        </div>
+      </div>
+      <div class="col-lg-6"><img src="{% static 'images/genai-db.png' %}" class="img-fluid rounded-4" alt="GenAI database assistant"></div>
+    </div>
+  </div>
+</section>
+<section class="section-pad analytics-proof">
+  <div class="container"><div class="row g-4">
+    <div class="col-lg-4"><div class="analytics-story-card"><span>01 — Problem</span><h3>Data access creates bottlenecks</h3><p>Business teams depend on analysts to retrieve, validate and explain routine information.</p></div></div>
+    <div class="col-lg-4"><div class="analytics-story-card featured"><span>02 — Solution</span><h3>Natural-language queries</h3><p>An AI assistant translates approved questions into secure database queries and explains the result.</p></div></div>
+    <div class="col-lg-4"><div class="analytics-story-card" id="db-outcome"><span>03 — Outcome</span><h3>Answers arrive faster</h3><p>Teams make informed decisions sooner while analysts focus on higher-value analysis.</p></div></div>
+  </div></div>
+</section>
+<section class="section-pad analytics-process"><div class="container">
+  <div class="text-center mb-5"><span class="section-eyebrow">What It Includes</span><h2 class="section-title">From question to trusted answer</h2></div>
+  <div class="row g-4">
+    <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">01</span><h4>Natural Language</h4><p>Let users ask questions in everyday language while maintaining a consistent intent.</p></article></div>
+    <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">02</span><h4>Secure Querying</h4><p>Connect approved tables and permissions with validation before database execution.</p></article></div>
+    <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">03</span><h4>Explainable Output</h4><p>Show clear answers, source context and the query or calculation behind them.</p></article></div>
+  </div>
+</div></section>
+<section class="section-pad analytics-outcomes"><div class="container"><div class="analytics-cta-panel"><div><span class="section-eyebrow text-info">Prototype in 2 weeks</span><h2>Which business question should your team be able to answer instantly?</h2></div><a class="blueBtn" href="{% url 'contact' %}?request=db-assistant-demo">Request a Demo</a></div></div></section>
+{% endblock %}

@@ -2,6 +2,68 @@
 {% load static %}
 {% block title %}Analytics Automation - KnowledgeUpgrad{% endblock %}
 {% block content %}
-<section class="page-hero-dark"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="section-eyebrow text-info">Analytics Automation</span><h1 class="section-title text-white">Master end-to-end analytics with SQL &amp; Python</h1><p class="lead text-light">Automate data collection, transformation, analysis and dashboard delivery.</p><a class="blueBtn" href="{% url 'contact' %}">Contact Us</a></div><div class="col-lg-6"><img src="{% static 'images/analytics-automation.png' %}" class="img-fluid rounded-4" alt="Analytics Automation"></div></div></div></section>
-<section class="section-pad" style="background:#11182f;color:#fff"><div class="container"><div class="text-center mb-5"><span class="section-eyebrow text-info">What you'll learn</span><h2 class="section-title">Course Modules</h2></div><div class="row g-4">{% for title,description in modules %}<div class="col-lg-4 col-md-6"><div class="module-card"><h4>{{ title }}</h4><p>{{ description }}</p></div></div>{% endfor %}</div></div></section>
+<section class="page-hero-dark analytics-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-eyebrow text-info">Analytics Automation</span>
+        <h1 class="section-title text-white">Turn business data into decisions, automatically.</h1>
+        <p class="lead text-light">We connect your data sources, automate reporting and build dashboards that keep your team focused on action—not spreadsheets.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="blueBtn" href="{% url 'contact' %}?request=analytics-consultation">Request a Consultation</a>
+          <a class="analytics-secondary-btn" href="#analytics-outcome">See the Outcome</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="analytics-hero-image">
+          <img src="{% static 'images/analytics-automation.png' %}" class="img-fluid rounded-4" alt="Analytics dashboard and automated reporting">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad analytics-proof">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="analytics-story-card"><span>01 — Problem</span><h3>Reports take too long</h3><p>Manual exports, disconnected files and inconsistent spreadsheets delay decisions and waste valuable team time.</p></div></div>
+      <div class="col-lg-4"><div class="analytics-story-card featured"><span>02 — Solution</span><h3>One automated workflow</h3><p>We automate collection, cleaning, transformation and reporting in a reliable pipeline built around your systems.</p></div></div>
+      <div class="col-lg-4"><div class="analytics-story-card"><span>03 — Outcome</span><h3>Faster, clearer decisions</h3><p>Your team gets trusted dashboards, timely alerts and a clear view of the metrics that need attention.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad analytics-process" id="analytics-outcome">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">How It Works</span>
+      <h2 class="section-title">From scattered data to a working system</h2>
+      <p class="lead mx-auto" style="max-width:720px">A practical implementation designed around your current tools and business questions.</p>
+    </div>
+    <div class="row g-4">
+      {% for title,description in modules %}
+      <div class="col-lg-4 col-md-6">
+        <article class="module-card analytics-module-card">
+          <span class="analytics-module-number">{{ forloop.counter|stringformat:"02d" }}</span>
+          <h4>{{ title }}</h4>
+          <p>{{ description }}</p>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad analytics-outcomes">
+  <div class="container">
+    <div class="analytics-cta-panel">
+      <div>
+        <span class="section-eyebrow text-info">Start with one workflow</span>
+        <h2>What report or metric should your business see automatically?</h2>
+      </div>
+      <a class="blueBtn" href="{% url 'contact' %}?request=analytics-consultation">Request a Consultation</a>
+      <a class="analytics-secondary-btn" href="{% url 'contact' %}?request=demo&service=Analytics%20Automation">View Demo</a>
+    </div>
+  </div>
+</section>
 {% endblock %}

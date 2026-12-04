@@ -1,4 +1,22 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}ML Classification Model - KnowledgeUpgrad{% endblock %}
-{% block content %}<section class="page-hero-dark"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="section-eyebrow text-info">Machine Learning</span><h1 class="section-title text-white">ML Classification Model</h1><p class="lead text-light">Build, evaluate and deploy classification models for automated decisions.</p><a class="blueBtn" href="{% url 'contact' %}">Contact Us</a></div><div class="col-lg-6"><img src="{% static 'images/classification-model.png' %}" class="img-fluid rounded-4" alt="ML Classification Model"></div></div></div></section><section class="section-pad"><div class="container"><div class="row g-4"><div class="col-md-4"><div class="why-item"><h4>Feature Engineering</h4><p>Prepare structured data for strong predictions.</p></div></div><div class="col-md-4"><div class="why-item"><h4>Model Evaluation</h4><p>Measure precision, recall and real-world performance.</p></div></div><div class="col-md-4"><div class="why-item"><h4>Deployment</h4><p>Package models for reliable application workflows.</p></div></div></div></div></section>{% endblock %}
+{% block content %}
+<section class="page-hero-dark analytics-hero">
+  <div class="container"><div class="row align-items-center g-5">
+    <div class="col-lg-6"><span class="section-eyebrow text-info">Machine Learning Solution</span><h1 class="section-title text-white">Automate decisions with predictive ML.</h1><p class="lead text-light">Build reliable classification systems that sort, score or prioritize records so your team can act faster and with better evidence.</p><div class="d-flex flex-wrap gap-3 mt-4"><a class="blueBtn" href="{% url 'contact' %}?request=ml-consultation">Request a Consultation</a><a class="analytics-secondary-btn" href="#ml-outcome">See the Outcome</a><a class="analytics-secondary-btn" href="{% url 'contact' %}?request=demo&service=ML%20Classification%20Model">View Demo</a></div></div>
+    <div class="col-lg-6"><img src="{% static 'images/classification-model.png' %}" class="img-fluid rounded-4" alt="Predictive machine learning system"></div>
+  </div></div>
+</section>
+<section class="section-pad analytics-proof"><div class="container"><div class="row g-4">
+  <div class="col-lg-4"><div class="analytics-story-card"><span>01 — Problem</span><h3>Important decisions arrive too slowly</h3><p>Teams manually review repetitive records, creating delays, uneven decisions and missed exceptions.</p></div></div>
+  <div class="col-lg-4"><div class="analytics-story-card featured"><span>02 — Solution</span><h3>A model built for your workflow</h3><p>We prepare the data, engineer useful features and train a model to classify or prioritize your real cases.</p></div></div>
+  <div class="col-lg-4"><div class="analytics-story-card" id="ml-outcome"><span>03 — Outcome</span><h3>Faster, consistent action</h3><p>Your team receives clear predictions with confidence measures and a process for handling exceptions.</p></div></div>
+</div></div></section>
+<section class="section-pad analytics-process"><div class="container"><div class="text-center mb-5"><span class="section-eyebrow">How We Deliver</span><h2 class="section-title">From labeled data to a dependable model</h2></div><div class="row g-4">
+  <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">01</span><h4>Feature Engineering</h4><p>Prepare the structured data and variables that accurately represent each decision.</p></article></div>
+  <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">02</span><h4>Model Evaluation</h4><p>Compare candidates using precision, recall and measures that reflect the business cost of mistakes.</p></article></div>
+  <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">03</span><h4>Deployment</h4><p>Integrate predictions into a workflow with monitoring, review and ongoing improvement.</p></article></div>
+</div></div></section>
+<section class="section-pad analytics-outcomes"><div class="container"><div class="analytics-cta-panel"><div><span class="section-eyebrow text-info">Build a focused prototype</span><h2>Which cases could your team classify or prioritize automatically?</h2></div><a class="blueBtn" href="{% url 'contact' %}?request=ml-consultation">Request a Consultation</a></div></div></section>
+{% endblock %}
