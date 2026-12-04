@@ -175,11 +175,6 @@
         <div class="message-row bot">
           <div class="message-bubble">Hello! How can I help you today?</div>
         </div>
-        <div class="ku-chatbot-prompts" aria-label="Suggested questions">
-          <button type="button" data-question="Tell me about your live classes">Live classes</button>
-          <button type="button" data-question="What AI solutions do you offer?">AI solutions</button>
-          <button type="button" data-question="How can I contact KnowledgeUpgrad?">Contact us</button>
-        </div>
       </div>
       <form class="ku-chatbot-form" id="ku-chatbot-form">
         {% csrf_token %}
@@ -230,13 +225,6 @@
         if (event.key === 'Escape' && !panel.hidden) setOpen(false);
       });
 
-      messages.querySelectorAll('[data-question]').forEach(function(prompt){
-        prompt.addEventListener('click', function(){
-          input.value = prompt.dataset.question;
-          form.requestSubmit();
-        });
-      });
-
       form.addEventListener('submit', async function(event){
         event.preventDefault();
         var text = input.value.trim();
@@ -268,41 +256,6 @@
           input.disabled = false;
           input.focus();
         }
-      });
-
-      // Handle suggested questions
-      var prompts = document.querySelectorAll('.ku-chatbot-prompts button');
-      prompts.forEach(function(button){
-        button.addEventListener('click', function(){
-          var question = this.getAttribute('data-question');
-          appendMessage(question, 'user');
-          input.value = '';
-          input.disabled = true;
-          var loading = appendMessage('Thinking...', 'bot loading');
-
-          fetch('{% url "chatbot" %}', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-CSRFToken': csrf
-            },
-            body: JSON.stringify({ message: question })
-          })
-          .then(response => response.json())
-          .then(data => {
-            loading.remove();
-            if (!data.success) throw new Error(data.error || 'Unable to answer right now.');
-            appendMessage(data.answer, 'bot');
-          })
-          .catch(error => {
-            loading.remove();
-            appendMessage(error.message || 'The assistant is temporarily unavailable.', 'bot');
-          })
-          .finally(() => {
-            input.disabled = false;
-            input.focus();
-          });
-        });
       });
     })();
   </script>
