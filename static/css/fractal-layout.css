@@ -1180,39 +1180,3 @@ nav#mainNav .nav-link:hover {
 }
 .message-row.bot .message-bubble { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; }
 .message-row.user .message-bubble { background: #0e4a92; color: #fff; }
-
-.ku-chatbot-prompts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 2px;
-}
-.ku-chatbot-prompts button {
-  min-height: 34px;
-  padding: 7px 10px;
-  border: 1px solid #bfdbfe;
-  border-radius: 999px;
-  background: #eff6ff;
-  color: #1e3a8a;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-@media (max-width: 575px) {
-  .ku-chatbot { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
-  .ku-chatbot-toggle { width: 54px; height: 54px; }
-  .ku-chatbot-panel {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: min(78dvh, 620px);
-    max-width: none;
-    border-width: 1px 0 0;
-    border-radius: 18px 18px 0 0;
-  }
-  .ku-chatbot-header { min-height: 64px; padding: 10px 12px; }
-  .ku-chatbot-messages { padding: 12px; }
-  .ku-chatbot-form { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
-  .message-row { max-width: 88%; }
-}
