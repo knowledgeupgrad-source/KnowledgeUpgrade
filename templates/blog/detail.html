@@ -11,6 +11,11 @@
       <span>{{ post.author.get_full_name|default:post.author.username|default:"KnowledgeUpgrad" }}</span>
       <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"F d, Y" }}</time>
     </div>
+    <div class="blog-detail-actions">
+      <button type="button" class="blog-action-button blog-like-button" data-slug="{{ post.slug }}"><i class="far fa-heart"></i><span>{{ post.like_count }}</span></button>
+      <button type="button" class="blog-action-button blog-share-button" data-title="{{ post.title }}"><i class="fas fa-share-alt"></i><span>Share</span></button>
+      <a class="blog-action-button" href="#blog-comments"><i class="far fa-comment"></i><span>{{ comments|length }}</span></a>
+    </div>
   </div>
 </section>
 <section class="section-pad blog-detail-section">
@@ -22,6 +27,46 @@
     {% if post.source_link %}
     <p class="mt-5"><a class="blueBtn" href="{{ post.source_link }}" target="_blank" rel="noreferrer">Visit Source <i class="fas fa-external-link-alt"></i></a></p>
     {% endif %}
+
+    <section id="blog-comments" class="blog-comments-section">
+      <div class="blog-comments-heading"><h2>Comments</h2><span>{{ comments|length }}</span></div>
+      {% if comment_submitted %}<div class="blog-comment-success">Thank you! Your comment has been added.</div>{% endif %}
+      <div class="blog-comments-list">
+        {% for comment in comments %}
+        <article class="blog-comment"><div class="blog-comment-avatar">{{ comment.name|slice:":1"|upper }}</div><div><strong>{{ comment.name }}</strong><time>{{ comment.created_at|date:"M d, Y" }}</time><p>{{ comment.body|linebreaksbr }}</p></div></article>
+        {% empty %}<p class="blog-no-comments">Be the first to share your thoughts.</p>{% endfor %}
+      </div>
+      <form method="post" class="blog-comment-form">{% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" type="email"></div>
+          <div class="col-12"><label class="form-label">Comment</label><textarea class="form-control" name="body" rows="4" maxlength="1500" required></textarea></div>
+          <div class="col-12"><button type="submit" class="blueBtn">Post Comment</button></div>
+        </div>
+      </form>
+    </section>
   </article>
 </section>
+
+<script>
+(function(){
+  document.querySelectorAll('.blog-like-button').forEach(function(button){
+    button.addEventListener('click', async function(){
+      var response = await fetch('/blog/' + button.dataset.slug + '/like/', {method:'POST', headers:{'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]')?.value || ''}});
+      if (!response.ok) return;
+      var data = await response.json();
+      button.querySelector('span').textContent = data.like_count;
+      button.classList.toggle('liked', data.liked);
+      button.querySelector('i').className = data.liked ? 'fas fa-heart' : 'far fa-heart';
+    });
+  });
+  document.querySelectorAll('.blog-share-button').forEach(function(button){
+    button.addEventListener('click', async function(){
+      var shareData = {title: button.dataset.title, text: button.dataset.title, url: window.location.href};
+      if (navigator.share) { await navigator.share(shareData); }
+      else if (navigator.clipboard) { await navigator.clipboard.writeText(window.location.href); button.querySelector('span').textContent='Copied'; }
+    });
+  });
+})();
+</script>
 {% endblock %}

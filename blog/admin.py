@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django_summernote.admin import SummernoteModelAdmin
 
-from .models import BlogPost
+from .models import BlogComment, BlogPost
 
 
 @admin.register(BlogPost)
@@ -19,3 +19,10 @@ class BlogPostAdmin(SummernoteModelAdmin):
         if obj.author is None:
             obj.author = request.user
         super().save_model(request, obj, form, change)
+
+
+@admin.register(BlogComment)
+class BlogCommentAdmin(admin.ModelAdmin):
+    list_display = ("name", "post", "is_approved", "created_at")
+    list_filter = ("is_approved", "created_at")
+    search_fields = ("name", "email", "body")

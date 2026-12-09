@@ -10,6 +10,7 @@ urlpatterns = [
     path("enrollment/", views.enrollment, name="enrollment"),
     path("blog/", views.blog, name="blog"),
     path("blog/<slug:slug>/", views.blog_detail, name="blog_detail"),
+    path("blog/<slug:slug>/like/", views.blog_like, name="blog_like"),
 
     path("analytics_automation/", views.analytics_automation, name="analytics_automation"),
     path("genai_db_assistant/", views.genai_db_assistant, name="genai_db_assistant"),

@@ -39,6 +39,7 @@ class BlogPost(models.Model):
     is_published = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    like_count = models.PositiveIntegerField(default=0)
 
     class Meta:
         ordering = ("-published_at", "-created_at")
@@ -60,3 +61,18 @@ class BlogPost(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class BlogComment(models.Model):
+    post = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name="comments")
+    name = models.CharField(max_length=120)
+    email = models.EmailField(blank=True)
+    body = models.TextField(max_length=1500)
+    is_approved = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("created_at",)
+
+    def __str__(self):
+        return f"Comment by {self.name} on {self.post.title}"

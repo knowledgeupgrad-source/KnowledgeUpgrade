@@ -4,7 +4,7 @@ from django.db.models import Q
 from django.core.mail import send_mail
 from django.conf import settings
 
-from blog.models import BlogPost
+from blog.models import BlogComment, BlogPost
 from .models import Course
 
 import json
@@ -144,7 +144,22 @@ def blog_detail(request, slug):
     if post is None:
         from django.http import Http404
         raise Http404("Blog post not found")
-    return render(request, "blog/detail.html", {"post": post})
+
+    comment_submitted = False
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        email = request.POST.get("email", "").strip()
+        body = request.POST.get("body", "").strip()
+        if name and body:
+            BlogComment.objects.create(post=post, name=name, email=email, body=body, is_approved=True)
+            comment_submitted = True
+
+    comments = post.comments.filter(is_approved=True)
+    return render(request, "blog/detail.html", {
+        "post": post,
+        "comments": comments,
+        "comment_submitted": comment_submitted,
+    })
 
 
 def analytics_automation(request):
@@ -340,3 +355,26 @@ def terms(request):
 
 def refund_policy(request):
     return render(request, "core/refund_policy.html")
+
+
+def blog_like(request, slug):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST request required."}, status=405)
+
+    post = BlogPost.objects.filter(slug=slug, is_published=True, approval_status="approved", published_at__lte=timezone.now()).first()
+    if post is None:
+        raise Http404
+
+    liked_slugs = set(request.session.get("liked_blog_posts", []))
+    if slug in liked_slugs:
+        liked_slugs.remove(slug)
+        post.like_count = max(0, post.like_count - 1)
+        liked = False
+    else:
+        liked_slugs.add(slug)
+        post.like_count += 1
+        liked = True
+    post.save(update_fields=["like_count"])
+    request.session["liked_blog_posts"] = list(liked_slugs)
+
+    return JsonResponse({"liked": liked, "like_count": post.like_count})

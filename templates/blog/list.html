@@ -35,7 +35,10 @@
             {% if post.featured_image %}
             <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
             {% else %}
-            <img src="{% static 'images/genai.jpg' %}" alt="{{ post.title }}">
+            <div class="blog-card-fallback {% if 'AI' in post.category or 'GenAI' in post.category or 'Machine' in post.category %}ai{% elif 'Analytics' in post.category or 'Data' in post.category %}data{% elif 'EdTech' in post.category or 'Career' in post.category %}learning{% elif 'Finance' in post.category or 'Stock' in post.category or 'Economics' in post.category or 'FinTech' in post.category %}finance{% else %}insight{% endif %}" role="img" aria-label="{{ post.category }} article">
+              <span>{{ post.category }}</span>
+              <i class="fas {% if 'Finance' in post.category %}fa-chart-pie{% elif 'EdTech' in post.category %}fa-graduation-cap{% elif 'Data' in post.category or 'Analytics' in post.category %}fa-chart-line{% else %}fa-brain{% endif %}"></i>
+            </div>
             {% endif %}
           </a>
           <div class="blog-card-body">
@@ -45,6 +48,11 @@
             </div>
             <h2><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h2>
             {% if post.excerpt %}<p>{{ post.excerpt|truncatewords:22 }}</p>{% endif %}
+            <div class="blog-card-actions">
+              <button type="button" class="blog-action-button blog-like-button" data-slug="{{ post.slug }}"><i class="far fa-heart"></i><span>{{ post.like_count }}</span></button>
+              <button type="button" class="blog-action-button blog-share-button" data-title="{{ post.title }}"><i class="fas fa-share-alt"></i><span>Share</span></button>
+              <a class="blog-action-button" href="{% url 'blog_detail' post.slug %}#blog-comments"><i class="far fa-comment"></i><span>{{ post.comments.count }}</span></a>
+            </div>
             <a class="blog-read-link" href="{% url 'blog_detail' post.slug %}">Read article <i class="fas fa-arrow-right"></i></a>
           </div>
         </article>
@@ -60,4 +68,27 @@
     </div>
   </div>
 </section>
+<script>
+(function(){
+  document.querySelectorAll('.blog-like-button').forEach(function(button){
+    button.addEventListener('click', async function(){
+      var csrf = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+      var response = await fetch('/blog/' + button.dataset.slug + '/like/', {method:'POST', headers:{'X-CSRFToken':csrf}});
+      if (!response.ok) return;
+      var data = await response.json();
+      button.querySelector('span').textContent = data.like_count;
+      button.classList.toggle('liked', data.liked);
+      button.querySelector('i').className = data.liked ? 'fas fa-heart' : 'far fa-heart';
+    });
+  });
+  document.querySelectorAll('.blog-share-button').forEach(function(button){
+    button.addEventListener('click', async function(){
+      var shareUrl = window.location.origin + '/blog/' + button.closest('article').querySelector('.blog-card-image').getAttribute('href').split('/blog/')[1];
+      var shareData = {title:button.dataset.title, text:button.dataset.title, url:shareUrl};
+      if (navigator.share) { await navigator.share(shareData); }
+      else if (navigator.clipboard) { await navigator.clipboard.writeText(shareUrl); button.querySelector('span').textContent='Copied'; }
+    });
+  });
+})();
+</script>
 {% endblock %}
