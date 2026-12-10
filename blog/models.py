@@ -76,3 +76,17 @@ class BlogComment(models.Model):
 
     def __str__(self):
         return f"Comment by {self.name} on {self.post.title}"
+
+
+class BlogLike(models.Model):
+    post = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name="likes")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="blog_likes")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=("post", "user"), name="unique_blog_like_per_user"),
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} likes {self.post.title}"

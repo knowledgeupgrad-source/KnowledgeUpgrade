@@ -4,7 +4,7 @@ from django.db.models import Q
 from django.core.mail import send_mail
 from django.conf import settings
 
-from blog.models import BlogComment, BlogPost
+from blog.models import BlogComment, BlogLike, BlogPost
 from .models import Course
 
 import json
@@ -132,10 +132,15 @@ def blog(request):
     if selected_category:
         posts = posts.filter(category=selected_category)
 
+    liked_blog_posts = set(request.session.get("liked_blog_posts", []))
+    if request.user.is_authenticated:
+        liked_blog_posts.update(BlogLike.objects.filter(user=request.user).values_list("post__slug", flat=True))
+
     return render(request, "blog/list.html", {
         "posts": posts,
         "categories": BlogPost.CATEGORY_CHOICES,
         "selected_category": selected_category,
+        "liked_blog_posts": liked_blog_posts,
     })
 
 
@@ -155,10 +160,15 @@ def blog_detail(request, slug):
             comment_submitted = True
 
     comments = post.comments.filter(is_approved=True)
+    liked_blog_posts = set(request.session.get("liked_blog_posts", []))
+    if request.user.is_authenticated:
+        liked_blog_posts.update(BlogLike.objects.filter(user=request.user).values_list("post__slug", flat=True))
+
     return render(request, "blog/detail.html", {
         "post": post,
         "comments": comments,
         "comment_submitted": comment_submitted,
+        "post_is_liked": slug in liked_blog_posts,
     })
 
 
@@ -366,7 +376,19 @@ def blog_like(request, slug):
         raise Http404
 
     liked_slugs = set(request.session.get("liked_blog_posts", []))
-    if slug in liked_slugs:
+
+    if request.user.is_authenticated:
+        like, created = BlogLike.objects.get_or_create(post=post, user=request.user)
+        if created:
+            liked = True
+            liked_slugs.add(slug)
+            post.like_count = post.likes.count()
+        else:
+            like.delete()
+            liked = False
+            liked_slugs.discard(slug)
+            post.like_count = post.likes.count()
+    elif slug in liked_slugs:
         liked_slugs.remove(slug)
         post.like_count = max(0, post.like_count - 1)
         liked = False
@@ -374,6 +396,7 @@ def blog_like(request, slug):
         liked_slugs.add(slug)
         post.like_count += 1
         liked = True
+
     post.save(update_fields=["like_count"])
     request.session["liked_blog_posts"] = list(liked_slugs)
 

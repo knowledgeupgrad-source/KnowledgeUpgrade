@@ -12,7 +12,7 @@
       <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"F d, Y" }}</time>
     </div>
     <div class="blog-detail-actions">
-      <button type="button" class="blog-action-button blog-like-button" data-slug="{{ post.slug }}"><i class="far fa-heart"></i><span>{{ post.like_count }}</span></button>
+      <button type="button" class="blog-action-button blog-like-button{% if post_is_liked %} liked{% endif %}" data-slug="{{ post.slug }}"><i class="{% if post_is_liked %}fas{% else %}far{% endif %} fa-heart"></i><span>{{ post.like_count }}</span></button>
       <button type="button" class="blog-action-button blog-share-button" data-title="{{ post.title }}"><i class="fas fa-share-alt"></i><span>Share</span></button>
       <a class="blog-action-button" href="#blog-comments"><i class="far fa-comment"></i><span>{{ comments|length }}</span></a>
     </div>

@@ -890,27 +890,26 @@ nav#mainNav .nav-link:hover {
 }
 
 @media (max-width: 575px) {
-  .ku-chatbot-panel {
+  .ku-chatbot {
     left: 12px;
     right: 12px;
-    bottom: 76px;
-    width: auto;
+    bottom: max(12px,env(safe-area-inset-bottom));
+  }
+
+  .ku-chatbot-toggle {
+    width: 54px;
+    height: 54px;
+  }
+
+  .ku-chatbot-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(78dvh,620px);
     max-width: none;
-    height: min(620px, calc(100dvh - 88px));
-  }
-
-  .ku-chatbot-header {
-    min-height: 64px;
-    padding: 10px 12px;
-  }
-
-  .ku-chatbot-messages {
-    min-height: 120px;
-    max-height: none;
-  }
-
-  .ku-chatbot-form {
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 18px 18px 0 0;
   }
 
   .analytics-hero { padding: 58px 0 48px; }
@@ -1117,4 +1116,73 @@ button.blog-action-button { cursor: pointer; }
   .ku-ai-stage strong { font-size: 9px; }
   .ku-ai-future-metrics { height: 82px; }
   .ku-ai-future-metrics strong { font-size: 9px; }
+}
+
+/* Chatbot styles */
+.ku-chatbot {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1250;
+}
+.ku-chatbot-toggle {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #38bdf8, #0e4a92);
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(7,40,86,.34);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ku-chatbot-toggle[hidden] { display: none !important; }
+.ku-chatbot-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 88px;
+  width: 380px;
+  height: min(560px, calc(100dvh - 112px));
+  max-width: calc(100vw - 40px);
+  border: 1px solid #dbe5ef;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(4,20,48,.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ku-chatbot-panel[hidden] { display: none !important; }
+.ku-chatbot-header {
+  min-height: 68px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg,#092c62,#0e4a92);
+  color: #fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.ku-chatbot-brand { display:flex;align-items:center;gap:10px;min-width:0; }
+.ku-chatbot-avatar { width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:rgba(56,189,248,.18);color:#7dd3fc;display:inline-flex;align-items:center;justify-content:center; }
+.ku-chatbot-brand div { display:flex;flex-direction:column; }
+.ku-chatbot-header strong { color:#fff;font-size:14px; }
+.ku-chatbot-online { color:#cbd5e1;font-size:12px; }
+.ku-chatbot-online b { display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:5px; }
+.ku-chatbot-header button { width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff; }
+.ku-chatbot-messages { flex:1 1 auto;min-height:0;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8fafc;overflow-y:auto;overscroll-behavior:contain; }
+.message-row { max-width:82%;display:flex; }.message-row.bot { align-self:flex-start; }.message-row.user { align-self:flex-end; }
+.message-bubble { padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45;word-break:break-word; }
+.message-row.bot .message-bubble { background:#fff;color:#1e293b;border:1px solid #e2e8f0; }
+.message-row.user .message-bubble { background:#0e4a92;color:#fff; }
+.ku-chatbot-form { flex:0 0 auto;min-height:62px;padding:10px;border-top:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;gap:8px; }
+.ku-chatbot-form input { height:42px;min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;padding:0 12px;font-size:16px; }
+.ku-chatbot-form button { width:42px;height:42px;flex:0 0 42px;border:0;border-radius:12px;background:#0e4a92;color:#fff; }
+
+@media (max-width:575px) {
+  .ku-chatbot { right:12px;bottom:max(12px,env(safe-area-inset-bottom)); }
+  .ku-chatbot-toggle { width:54px;height:54px; }
+  .ku-chatbot-panel { left:0;right:0;bottom:0;width:100%;height:min(78dvh,620px);max-width:none;border-width:1px 0 0;border-radius:18px 18px 0 0; }
 }
