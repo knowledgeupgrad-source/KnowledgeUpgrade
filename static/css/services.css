@@ -1,42 +1,307 @@
-.learnMoreBtn {
-  background-color: #a040f5;
-  color: #fff;
-  padding: 8px 20px; /* reduced padding */
-  border: none;
-  border-radius: 999px;
-  font-size: 14px; /* slightly smaller text */
-  font-weight: bold;
-  text-decoration: none;
-  display: inline-block;
-  text-align: center;
-  transition: all 0.3s ease;
-  line-height: 1.2; /* compact */
+/* =========================================================
+   KnowledgeUpgrad - Services page
+   Palette matches logo: navy + blue + light blue
+   ========================================================= */
+
+:root {
+  --ku-navy: #0B1F4B;
+  --ku-navy-2: #1E3A8A;
+  --ku-blue: #2563EB;
+  --ku-sky: #38BDF8;
+  --ku-bg-soft: #F4F8FF;
+  --ku-border: #E3ECFA;
+  --ku-text: #1F2A44;
+  --ku-muted: #5B6B8C;
+  --ku-radius: 14px;
+  --ku-shadow: 0 6px 20px rgba(11, 31, 75, 0.07);
+  --ku-shadow-hover: 0 14px 32px rgba(11, 31, 75, 0.16);
 }
 
+/* ---------- Buttons ---------- */
+.learnMoreBtn,
+.enrollBtn {
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s ease;
+}
+
+.learnMoreBtn {
+  background: transparent;
+  color: var(--ku-navy);
+  border: 2px solid var(--ku-navy);
+}
 .learnMoreBtn:hover {
-  opacity: 0.9;
+  background: var(--ku-navy);
   color: #fff;
   text-decoration: none;
+  transform: translateY(-2px);
 }
 
 .enrollBtn {
-  background: linear-gradient(90deg, #a040f5 0%, #367cf5 100%);
+  background: linear-gradient(90deg, var(--ku-blue) 0%, var(--ku-sky) 100%);
   color: #fff;
-  padding: 8px 20px; /* reduced padding */
   border: none;
-  border-radius: 999px;
-  font-size: 14px; /* slightly smaller text */
-  font-weight: bold;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+.enrollBtn:hover {
+  color: #fff;
   text-decoration: none;
-  display: inline-block;
-  text-align: center;
-  transition: all 0.3s ease;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); /* softer shadow */
-  line-height: 1.2; /* compact */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
 }
 
-.enrollBtn:hover {
-  opacity: 0.9;
+/* Outline button for dark backgrounds (hero / CTA) */
+.learnMoreBtn.on-dark {
   color: #fff;
-  text-decoration: none;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+.learnMoreBtn.on-dark:hover {
+  background: #fff;
+  color: var(--ku-navy);
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.25), transparent 45%),
+    linear-gradient(135deg, var(--ku-navy) 0%, var(--ku-navy-2) 100%);
+  color: #fff;
+  padding: 80px 20px;
+}
+.hero-section .hero-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-block;
+  color: var(--ku-sky);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-section h1 {
+  font-size: clamp(30px, 4.5vw, 46px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: #fff;
+}
+.hero-section p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 28px;
+  max-width: 540px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.hero-section img {
+  width: 100%;
+  border-radius: var(--ku-radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Generic sections ---------- */
+.section {
+  padding: 70px 20px;
+}
+.section.alt {
+  background: var(--ku-bg-soft);
+}
+.section-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+.section-eyebrow {
+  color: var(--ku-blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-head h2 {
+  color: var(--ku-navy);
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 700;
+  margin: 0;
+}
+.section-head h2::after {            /* small gradient underline */
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ku-blue), var(--ku-sky));
+}
+
+/* ---------- Service cards ---------- */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 26px;
+}
+.service-card {
+  background: #fff;
+  border: 1px solid var(--ku-border);
+  border-top: 4px solid var(--ku-blue);
+  border-radius: var(--ku-radius);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--ku-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ku-shadow-hover);
+}
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ku-blue), var(--ku-sky));
+  margin-bottom: 14px;
+}
+.service-label {
+  align-self: flex-start;
+  color: var(--ku-blue);
+  background: #EAF2FF;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.service-card h3 {
+  color: var(--ku-navy);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+.service-card p {
+  color: var(--ku-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  flex-grow: 1;                      /* keeps buttons aligned at bottom */
+}
+
+/* ---------- How we work (steps) ---------- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+}
+.step-card {
+  background: #fff;
+  border: 1px solid var(--ku-border);
+  border-radius: var(--ku-radius);
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: var(--ku-shadow);
+  position: relative;
+}
+.step-number {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--ku-blue), var(--ku-sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+.step-card h4 {
+  color: var(--ku-navy);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.step-card p {
+  color: var(--ku-muted);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Bottom CTA band ---------- */
+.cta-section {
+  background: linear-gradient(90deg, var(--ku-navy) 0%, var(--ku-blue) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 64px 20px;
+}
+.cta-section .section-eyebrow {
+  color: var(--ku-sky);
+}
+.cta-section h2 {
+  color: #fff;
+  font-size: clamp(24px, 3.4vw, 32px);
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+.cta-section .enrollBtn {
+  background: #fff;
+  color: var(--ku-navy);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  padding: 12px 30px;
+  font-size: 15px;
+}
+.cta-section .enrollBtn:hover {
+  color: var(--ku-blue);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero-section {
+    padding: 56px 20px;
+  }
+  .hero-section .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-section p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .section {
+    padding: 50px 20px;
+  }
 }

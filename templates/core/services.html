@@ -1,56 +1,382 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block title %}All Services - KnowledgeUpgrad{% endblock %}
+
 {% block content %}
-<section class="page-hero-dark analytics-hero">
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-7">
-        <span class="section-eyebrow text-info">AI &amp; EdTech Services</span>
-        <h1 class="section-title text-white">AI solutions and practical learning for real-world growth.</h1>
-        <p class="lead text-light">Explore our analytics, generative AI, machine learning, finance intelligence and EdTech consulting services—all in one place.</p>
-        <div class="d-flex flex-wrap gap-3 mt-4">
-          <a class="blueBtn" href="{% url 'contact' %}?request=ai-consultation">Request a Consultation</a>
-          <a class="analytics-secondary-btn" href="#ai-solutions">Explore Solutions</a>
+<style>
+/* ===== Everything is scoped under .ku-services so global CSS cannot override it ===== */
+.ku-services {
+  --navy: #0B1F4B;
+  --navy2: #1E3A8A;
+  --blue: #2563EB;
+  --sky: #38BDF8;
+  --soft: #F4F8FF;
+  --border: #E3ECFA;
+  --text: #1F2A44;
+  --muted: #5B6B8C;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+.ku-services * { box-sizing: border-box; }
+.ku-services a { text-decoration: none; }
+
+/* ---------- Buttons ---------- */
+.ku-services .learnMoreBtn,
+.ku-services .enrollBtn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: all .25s ease;
+}
+.ku-services .learnMoreBtn {
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+.ku-services .learnMoreBtn:hover {
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.ku-services .enrollBtn {
+  background: linear-gradient(90deg, var(--blue), var(--sky));
+  color: #fff;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 14px rgba(37,99,235,.35);
+}
+.ku-services .enrollBtn:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37,99,235,.45);
+}
+
+/* ---------- HERO (dark bg + white text, always paired) ---------- */
+.ku-services .ku-hero {
+  background-color: var(--navy);                       /* fallback so bg is never white */
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(56,189,248,.28), transparent 45%),
+    linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  padding: 80px 20px;
+}
+.ku-services .ku-hero-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 40px;
+  align-items: center;
+}
+.ku-services .ku-hero .eyebrow {
+  display: inline-block;
+  color: var(--sky) !important;
+  background: rgba(56,189,248,.12);
+  border: 1px solid rgba(56,189,248,.4);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.ku-services .ku-hero h1 {
+  color: #fff !important;
+  font-size: clamp(30px, 4.5vw, 46px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+.ku-services .ku-hero p {
+  color: rgba(255,255,255,.88) !important;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 28px;
+  max-width: 540px;
+}
+.ku-services .ku-hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.ku-services .ku-hero .learnMoreBtn {
+  color: #fff;
+  border-color: rgba(255,255,255,.85);
+}
+.ku-services .ku-hero .learnMoreBtn:hover { background: #fff; color: var(--navy); }
+.ku-services .ku-hero img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+
+/* ---------- Light sections (light bg + dark text, always paired) ---------- */
+.ku-services .ku-section { background: #fff; padding: 70px 20px; }
+.ku-services .ku-section.alt { background: var(--soft); }
+.ku-services .ku-inner { max-width: 1140px; margin: 0 auto; }
+.ku-services .ku-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+.ku-services .ku-head .eyebrow {
+  color: var(--blue) !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.ku-services .ku-head h2 {
+  color: var(--navy) !important;
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 700;
+  margin: 0;
+}
+.ku-services .ku-head h2::after {
+  content: "";
+  display: block;
+  width: 60px; height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--sky));
+}
+
+/* ---------- Service cards ---------- */
+.ku-services .ku-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 26px;
+}
+.ku-services .ku-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue);
+  border-radius: 14px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(11,31,75,.07);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.ku-services .ku-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(11,31,75,.16);
+}
+.ku-services .ku-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(135deg, var(--blue), var(--sky));
+  margin-bottom: 14px;
+}
+.ku-services .ku-tag {
+  align-self: flex-start;
+  color: var(--blue) !important;
+  background: #EAF2FF;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.ku-services .ku-card h3 {
+  color: var(--navy) !important;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+.ku-services .ku-card p {
+  color: var(--muted) !important;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  flex-grow: 1;
+}
+.ku-services .ku-card .learnMoreBtn { align-self: flex-start; }
+
+/* ---------- Steps ---------- */
+.ku-services .ku-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+}
+.ku-services .ku-step {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(11,31,75,.07);
+}
+.ku-services .ku-step .num {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: var(--blue);                                   /* fallback */
+  background: linear-gradient(135deg, var(--blue), var(--sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.ku-services .ku-step h4 {
+  color: var(--navy) !important;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.ku-services .ku-step p {
+  color: var(--muted) !important;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- CTA band (dark bg + white text, always paired) ---------- */
+.ku-services .ku-cta {
+  background-color: var(--navy);
+  background-image: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
+  text-align: center;
+  padding: 64px 20px;
+}
+.ku-services .ku-cta .eyebrow {
+  color: var(--sky) !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.ku-services .ku-cta h2 {
+  color: #fff !important;
+  font-size: clamp(24px, 3.4vw, 32px);
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+.ku-services .ku-cta .enrollBtn {
+  background: #fff;
+  color: var(--navy);
+  padding: 13px 32px;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.ku-services .ku-cta .enrollBtn:hover { color: var(--blue); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .ku-services .ku-hero { padding: 56px 20px; }
+  .ku-services .ku-hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .ku-services .ku-hero p { margin-left: auto; margin-right: auto; }
+  .ku-services .ku-hero .actions { justify-content: center; }
+  .ku-services .ku-section { padding: 50px 20px; }
+}
+</style>
+
+<div class="ku-services">
+
+  <!-- HERO -->
+  <section class="ku-hero">
+    <div class="ku-hero-inner">
+      <div>
+        <span class="eyebrow">AI &amp; EdTech Services</span>
+        <h1>AI solutions and practical learning for real-world growth.</h1>
+        <p>Explore our analytics, generative AI, machine learning, finance intelligence and EdTech consulting services—all in one place.</p>
+        <div class="actions">
+          <a href="/contact-us/?request=ai-consultation" class="enrollBtn">Request a Consultation</a>
+          <a href="#ai-solutions" class="learnMoreBtn">Explore Solutions</a>
         </div>
       </div>
-      <div class="col-lg-5">
-        <img src="{% static 'images/genai-industry-app.png' %}" class="img-fluid rounded-4" alt="Business AI solutions">
+      <img src="{% static 'images/genai-industry-app.png' %}" alt="Business AI solutions">
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="ku-section alt" id="ai-solutions">
+    <div class="ku-inner">
+      <div class="ku-head">
+        <p class="eyebrow">Choose a Solution</p>
+        <h2>AI, analytics and EdTech services together</h2>
+      </div>
+
+      <div class="ku-grid">
+        <div class="ku-card">
+          <div class="ku-icon">📊</div>
+          <span class="ku-tag">Analytics</span>
+          <h3>Automate reporting and performance monitoring</h3>
+          <p>Connect data sources, clean repeated workflows and deliver trusted dashboards or alerts to the people who need them.</p>
+          <a href="/analytics_automation/" class="learnMoreBtn">Explore Analytics Automation</a>
+        </div>
+
+        <div class="ku-card">
+          <div class="ku-icon">🤖</div>
+          <span class="ku-tag">Generative AI</span>
+          <h3>Chat with your company database</h3>
+          <p>Help teams ask questions in plain English and receive accurate, explainable answers from approved business data.</p>
+          <a href="/genai_db_assistant/" class="learnMoreBtn">Explore the DB Assistant</a>
+        </div>
+
+        <div class="ku-card">
+          <div class="ku-icon">💹</div>
+          <span class="ku-tag">Finance Intelligence</span>
+          <h3>Turn financial data into faster insight</h3>
+          <p>Summarize reports, identify trends and surface anomalies before they become costly decisions.</p>
+          <a href="/genai_finance_insights/" class="learnMoreBtn">Explore Finance Insights</a>
+        </div>
+
+        <div class="ku-card">
+          <div class="ku-icon">🧠</div>
+          <span class="ku-tag">Machine Learning</span>
+          <h3>Predict and automate repeatable decisions</h3>
+          <p>Build, evaluate and deploy classification models that support operations, risk or customer workflows.</p>
+          <a href="/ml_classification_model/" class="learnMoreBtn">Explore ML Solutions</a>
+        </div>
+
+        <div class="ku-card">
+          <div class="ku-icon">🎓</div>
+          <span class="ku-tag">EdTech &amp; AI Consulting</span>
+          <h3>Modernize learning programs and training operations</h3>
+          <p>Improve course delivery, learner support, platform workflows and AI-enabled education with a practical implementation plan.</p>
+          <a href="/edtech_consulting/" class="learnMoreBtn">Explore EdTech Consulting</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section-pad analytics-proof" id="ai-solutions">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="section-eyebrow">Choose a Solution</span>
-      <h2 class="section-title">AI, analytics and EdTech services together</h2>
+  <!-- HOW WE WORK -->
+  <section class="ku-section">
+    <div class="ku-inner">
+      <div class="ku-head">
+        <p class="eyebrow">How We Work</p>
+        <h2>From use case to working prototype</h2>
+      </div>
+      <div class="ku-steps">
+        <div class="ku-step">
+          <div class="num">01</div>
+          <h4>Discover</h4>
+          <p>Define the problem, stakeholders, available data and success measure.</p>
+        </div>
+        <div class="ku-step">
+          <div class="num">02</div>
+          <h4>Prototype</h4>
+          <p>Build a focused solution quickly and validate it against real workflows.</p>
+        </div>
+        <div class="ku-step">
+          <div class="num">03</div>
+          <h4>Deploy</h4>
+          <p>Improve reliability, integrate systems and plan a secure path to production.</p>
+        </div>
+      </div>
     </div>
-    <div class="row g-4">
-      <div class="col-lg-6"><article class="analytics-story-card"><span>Analytics</span><h3>Automate reporting and performance monitoring</h3><p>Connect data sources, clean repeated workflows and deliver trusted dashboards or alerts to the people who need them.</p><a class="colorBtn mt-3" href="{% url 'analytics_automation' %}">Explore Analytics Automation</a></article></div>
-      <div class="col-lg-6"><article class="analytics-story-card featured"><span>Generative AI</span><h3>Chat with your company database</h3><p>Help teams ask questions in plain English and receive accurate, explainable answers from approved business data.</p><a class="colorBtn mt-3" href="{% url 'genai_db_assistant' %}">Explore the DB Assistant</a></article></div>
-      <div class="col-lg-6"><article class="analytics-story-card"><span>Finance Intelligence</span><h3>Turn financial data into faster insight</h3><p>Summarize reports, identify trends and surface anomalies before they become costly decisions.</p><a class="colorBtn mt-3" href="{% url 'genai_finance_insights' %}">Explore Finance Insights</a></article></div>
-      <div class="col-lg-6"><article class="analytics-story-card"><span>Machine Learning</span><h3>Predict and automate repeatable decisions</h3><p>Build, evaluate and deploy classification models that support operations, risk or customer workflows.</p><a class="colorBtn mt-3" href="{% url 'ml_classification_model' %}">Explore ML Solutions</a></article></div>
-    </div>
-    <div class="row g-4 mt-2">
-      <div class="col-12"><article class="analytics-story-card featured"><div class="row align-items-center g-4"><div class="col-md-8"><span>EdTech &amp; AI Consulting</span><h3>Modernize learning programs and training operations</h3><p>Improve course delivery, learner support, platform workflows and AI-enabled education with a practical implementation plan.</p></div><div class="col-md-4 text-md-end"><a class="colorBtn" href="{% url 'edtech_consulting' %}">Explore EdTech Consulting</a></div></div></article></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section-pad analytics-process">
-  <div class="container">
-    <div class="text-center mb-5"><span class="section-eyebrow">How We Work</span><h2 class="section-title">From use case to working prototype</h2></div>
-    <div class="row g-4">
-      <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">01</span><h4>Discover</h4><p>Define the problem, stakeholders, available data and success measure.</p></article></div>
-      <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">02</span><h4>Prototype</h4><p>Build a focused solution quickly and validate it against real workflows.</p></article></div>
-      <div class="col-md-4"><article class="module-card analytics-module-card"><span class="analytics-module-number">03</span><h4>Deploy</h4><p>Improve reliability, integrate systems and plan a secure path to production.</p></article></div>
-    </div>
-  </div>
-</section>
+  <!-- CTA -->
+  <section class="ku-cta">
+    <p class="eyebrow">Book a Free Demo</p>
+    <h2>Have a process you want to improve with AI?</h2>
+    <a href="/contact-us/?request=ai-consultation" class="enrollBtn">Talk to Our Team</a>
+  </section>
 
-<section class="section-pad analytics-outcomes">
-  <div class="container"><div class="analytics-cta-panel"><div><span class="section-eyebrow text-info">Book a Free Demo</span><h2>Have a process you want to improve with AI?</h2></div><a class="blueBtn" href="{% url 'contact' %}?request=ai-consultation">Talk to Our Team</a></div></div>
-</section>
+</div>
 {% endblock %}
