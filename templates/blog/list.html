@@ -20,6 +20,7 @@
 </section>
 <section class="section-pad blog-list-section">
   <div class="container">
+    {% csrf_token %}
     <nav class="blog-category-nav" aria-label="Blog categories">
       <a href="{% url 'blog' %}" class="blog-category-tab{% if not selected_category %} active{% endif %}">All Posts</a>
       {% for value,label in categories %}
@@ -50,8 +51,8 @@
             {% if post.excerpt %}<p>{{ post.excerpt|truncatewords:22 }}</p>{% endif %}
             <div class="blog-card-actions">
               <button type="button" class="blog-action-button blog-like-button{% if post.slug in liked_blog_posts %} liked{% endif %}" data-slug="{{ post.slug }}"><i class="{% if post.slug in liked_blog_posts %}fas{% else %}far{% endif %} fa-heart"></i><span>{{ post.like_count }}</span></button>
-              <button type="button" class="blog-action-button blog-share-button" data-title="{{ post.title }}"><i class="fas fa-share-alt"></i><span>Share</span></button>
-              <a class="blog-action-button" href="{% url 'blog_detail' post.slug %}#blog-comments"><i class="far fa-comment"></i><span>{{ post.comments.count }}</span></a>
+              <button type="button" class="blog-action-button blog-share-button" data-title="{{ post.title }}" data-url="{% url 'blog_detail' post.slug %}"><i class="fas fa-share-alt"></i><span>Share</span></button>
+              <a class="blog-action-button" href="{% url 'blog_detail' post.slug %}#blog-comments"><i class="far fa-comment"></i><span>{{ post.approved_comment_count }}</span></a>
             </div>
             <a class="blog-read-link" href="{% url 'blog_detail' post.slug %}">Read article <i class="fas fa-arrow-right"></i></a>
           </div>
@@ -83,10 +84,24 @@
   });
   document.querySelectorAll('.blog-share-button').forEach(function(button){
     button.addEventListener('click', async function(){
-      var shareUrl = window.location.origin + '/blog/' + button.closest('article').querySelector('.blog-card-image').getAttribute('href').split('/blog/')[1];
-      var shareData = {title:button.dataset.title, text:button.dataset.title, url:shareUrl};
-      if (navigator.share) { await navigator.share(shareData); }
-      else if (navigator.clipboard) { await navigator.clipboard.writeText(shareUrl); button.querySelector('span').textContent='Copied'; }
+      var url = new URL(button.dataset.url, window.location.origin).href;
+      var label = button.querySelector('span');
+      try {
+        if (navigator.share) {
+          await navigator.share({title: button.dataset.title, url: url});
+          return;
+        }
+      } catch (e) {
+        if (e.name === 'AbortError') return; // user cancelled
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (e) {
+        window.prompt('Copy this link:', url); // fallback
+        return;
+      }
+      label.textContent = 'Copied';
+      setTimeout(function(){ label.textContent = 'Share'; }, 2000);
     });
   });
 })();

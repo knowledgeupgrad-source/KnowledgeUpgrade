@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.db.models import Q, Count
+from django.http import JsonResponse, Http404
 from django.utils import timezone
-from django.db.models import Q
 from django.core.mail import send_mail
 from django.conf import settings
 
@@ -128,14 +129,13 @@ def blog(request):
         is_published=True,
         approval_status="approved",
         published_at__lte=timezone.now(),
+    ).annotate(
+        approved_comment_count=Count("comments", filter=Q(comments__is_approved=True))
     )
     if selected_category:
-        posts = posts.filter(category=selected_category)
+        posts = posts.filter(category=selected_category)   # unchanged
 
     liked_blog_posts = set(request.session.get("liked_blog_posts", []))
-    if request.user.is_authenticated:
-        liked_blog_posts.update(BlogLike.objects.filter(user=request.user).values_list("post__slug", flat=True))
-
     return render(request, "blog/list.html", {
         "posts": posts,
         "categories": BlogPost.CATEGORY_CHOICES,
@@ -150,15 +150,15 @@ def blog_detail(request, slug):
         from django.http import Http404
         raise Http404("Blog post not found")
 
-    comment_submitted = False
     if request.method == "POST":
         name = request.POST.get("name", "").strip()
         email = request.POST.get("email", "").strip()
         body = request.POST.get("body", "").strip()
         if name and body:
             BlogComment.objects.create(post=post, name=name, email=email, body=body, is_approved=True)
-            comment_submitted = True
+            return redirect(f"{request.path}?commented=1#blog-comments")
 
+    comment_submitted = request.GET.get("commented") == "1"
     comments = post.comments.filter(is_approved=True)
     liked_blog_posts = set(request.session.get("liked_blog_posts", []))
     if request.user.is_authenticated:

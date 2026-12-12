@@ -13,7 +13,7 @@
     </div>
     <div class="blog-detail-actions">
       <button type="button" class="blog-action-button blog-like-button{% if post_is_liked %} liked{% endif %}" data-slug="{{ post.slug }}"><i class="{% if post_is_liked %}fas{% else %}far{% endif %} fa-heart"></i><span>{{ post.like_count }}</span></button>
-      <button type="button" class="blog-action-button blog-share-button" data-title="{{ post.title }}"><i class="fas fa-share-alt"></i><span>Share</span></button>
+      <button type="button" class="blog-action-button blog-share-button" data-title="{{ post.title }}" data-url="{% url 'blog_detail' post.slug %}"><i class="fas fa-share-alt"></i><span>Share</span></button>
       <a class="blog-action-button" href="#blog-comments"><i class="far fa-comment"></i><span>{{ comments|length }}</span></a>
     </div>
   </div>
@@ -62,9 +62,24 @@
   });
   document.querySelectorAll('.blog-share-button').forEach(function(button){
     button.addEventListener('click', async function(){
-      var shareData = {title: button.dataset.title, text: button.dataset.title, url: window.location.href};
-      if (navigator.share) { await navigator.share(shareData); }
-      else if (navigator.clipboard) { await navigator.clipboard.writeText(window.location.href); button.querySelector('span').textContent='Copied'; }
+      var url = new URL(button.dataset.url, window.location.origin).href;
+      var label = button.querySelector('span');
+      try {
+        if (navigator.share) {
+          await navigator.share({title: button.dataset.title, url: url});
+          return;
+        }
+      } catch (e) {
+        if (e.name === 'AbortError') return; // user cancelled
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (e) {
+        window.prompt('Copy this link:', url); // fallback
+        return;
+      }
+      label.textContent = 'Copied';
+      setTimeout(function(){ label.textContent = 'Share'; }, 2000);
     });
   });
 })();
